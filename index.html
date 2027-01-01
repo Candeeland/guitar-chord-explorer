@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<!-- saved from url=(0057)file:///C:/Users/yukik/Downloads/code_artifact%20(2).html -->
+<html lang="ja" class="dark"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guitar Chord Voicing Explorer (0-22F)</title>
+  <!-- Tailwind CSS -->
+  <script src="./index_files/saved_resource"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Meiryo', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./index_files/css2" rel="stylesheet">
+  <style>
+    /* カスタムスクロールバーと微調整 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.55);
+    }
+    .chord-card {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .chord-card:hover {
+      transform: translateY(-2px);
+    }
+    .chord-card:active {
+      transform: translateY(0);
+    }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.5); }
+      70% { box-shadow: 0 0 0 8px rgba(56, 189, 248, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    }
+    .playing-card {
+      animation: pulse-ring 0.6s ease-out;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, Hiragino Kaku Gothic ProN, Hiragino Sans, Meiryo, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sticky{position:sticky}.top-0{top:0px}.z-30{z-index:30}.mx-auto{margin-left:auto;margin-right:auto}.my-1{margin-top:0.25rem;margin-bottom:0.25rem}.ml-1{margin-left:0.25rem}.mt-8{margin-top:2rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mt-2{margin-top:0.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-auto{height:auto}.min-h-screen{min-height:100vh}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-7xl{max-width:80rem}.max-w-\[180px\]{max-width:180px}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-6{grid-template-columns:repeat(6, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.break-words{overflow-wrap:break-word}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-md{border-radius:0.375rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-amber-500\/30{border-color:rgb(245 158 11 / 0.3)}.border-emerald-500\/30{border-color:rgb(16 185 129 / 0.3)}.border-rose-500\/30{border-color:rgb(244 63 94 / 0.3)}.border-sky-500{--tw-border-opacity:1;border-color:rgb(14 165 233 / var(--tw-border-opacity, 1))}.border-sky-500\/30{border-color:rgb(14 165 233 / 0.3)}.border-sky-600{--tw-border-opacity:1;border-color:rgb(2 132 199 / var(--tw-border-opacity, 1))}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233 / var(--tw-bg-opacity, 1))}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/85{background-color:rgb(255 255 255 / 0.85)}.bg-amber-500\/15{background-color:rgb(245 158 11 / 0.15)}.bg-emerald-500\/15{background-color:rgb(16 185 129 / 0.15)}.bg-rose-500\/15{background-color:rgb(244 63 94 / 0.15)}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-sky-500\/15{background-color:rgb(14 165 233 / 0.15)}.bg-slate-50\/70{background-color:rgb(248 250 252 / 0.7)}.bg-emerald-50\/70{background-color:rgb(236 253 245 / 0.7)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.from-emerald-500{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 185 129 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-sky-500{--tw-gradient-from:#0ea5e9 var(--tw-gradient-from-position);--tw-gradient-to:rgb(14 165 233 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-indigo-600{--tw-gradient-to:#4f46e5 var(--tw-gradient-to-position)}.to-teal-600{--tw-gradient-to:#0d9488 var(--tw-gradient-to-position)}.fill-rose-500{fill:#f43f5e}.fill-sky-500{fill:#0ea5e9}.fill-slate-400{fill:#94a3b8}.fill-slate-500{fill:#64748b}.fill-white{fill:#fff}.stroke-sky-500{stroke:#0ea5e9}.stroke-slate-300{stroke:#cbd5e1}.stroke-slate-400{stroke:#94a3b8}.stroke-slate-800{stroke:#1e293b}.stroke-rose-500{stroke:#f43f5e}.p-0\.5{padding:0.125rem}.p-10{padding:2.5rem}.p-2{padding:0.5rem}.p-4{padding:1rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.pb-4{padding-bottom:1rem}.pb-8{padding-bottom:2rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[13px\]{font-size:13px}.text-\[9px\]{font-size:9px}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-tight{line-height:1.25}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-sky-500{--tw-text-opacity:1;color:rgb(14 165 233 / var(--tw-text-opacity, 1))}.text-sky-600{--tw-text-opacity:1;color:rgb(2 132 199 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-sky-500\/30{--tw-ring-color:rgb(14 165 233 / 0.3)}.ring-emerald-500\/25{--tw-ring-color:rgb(16 185 129 / 0.25)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.hover\:border-emerald-400:hover{--tw-border-opacity:1;border-color:rgb(52 211 153 / var(--tw-border-opacity, 1))}.hover\:border-sky-400:hover{--tw-border-opacity:1;border-color:rgb(56 189 248 / var(--tw-border-opacity, 1))}.hover\:border-sky-500\/70:hover{border-color:rgb(14 165 233 / 0.7)}.hover\:bg-sky-500:hover{--tw-bg-opacity:1;background-color:rgb(14 165 233 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-emerald-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(16 185 129 / var(--tw-ring-opacity, 1))}.focus\:ring-sky-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(14 165 233 / var(--tw-ring-opacity, 1))}.dark\:block:is(.dark *){display:block}.dark\:hidden:is(.dark *){display:none}.dark\:border-slate-700:is(.dark *){--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.dark\:border-slate-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.dark\:bg-slate-800:is(.dark *){--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.dark\:bg-slate-900:is(.dark *){--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.dark\:bg-slate-900\/80:is(.dark *){background-color:rgb(15 23 42 / 0.8)}.dark\:bg-slate-950:is(.dark *){--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.dark\:bg-slate-950\/85:is(.dark *){background-color:rgb(2 6 23 / 0.85)}.dark\:bg-sky-950\/40:is(.dark *){background-color:rgb(8 47 73 / 0.4)}.dark\:bg-slate-950\/60:is(.dark *){background-color:rgb(2 6 23 / 0.6)}.dark\:bg-emerald-950\/30:is(.dark *){background-color:rgb(2 44 34 / 0.3)}.dark\:fill-slate-400:is(.dark *){fill:#94a3b8}.dark\:fill-slate-500:is(.dark *){fill:#64748b}.dark\:stroke-slate-100:is(.dark *){stroke:#f1f5f9}.dark\:stroke-slate-600:is(.dark *){stroke:#475569}.dark\:stroke-slate-700:is(.dark *){stroke:#334155}.dark\:text-emerald-400:is(.dark *){--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.dark\:text-sky-400:is(.dark *){--tw-text-opacity:1;color:rgb(56 189 248 / var(--tw-text-opacity, 1))}.dark\:text-slate-100:is(.dark *){--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.dark\:text-slate-200:is(.dark *){--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.dark\:text-slate-300:is(.dark *){--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.dark\:text-slate-400:is(.dark *){--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.dark\:text-amber-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.dark\:text-rose-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.dark\:hover\:border-emerald-500:hover:is(.dark *){--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.dark\:hover\:border-sky-500\/70:hover:is(.dark *){border-color:rgb(14 165 233 / 0.7)}.dark\:hover\:bg-slate-800:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.dark\:hover\:text-slate-200:hover:is(.dark *){--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:inline-flex{display:inline-flex}.sm\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:gap-2{gap:0.5rem}.sm\:gap-3{gap:0.75rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:pt-4{padding-top:1rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-\[11px\]{font-size:11px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 768px){.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width: 1024px){.lg\:col-span-3{grid-column:span 3 / span 3}.lg\:col-span-9{grid-column:span 9 / span 9}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-6{grid-template-columns:repeat(6, minmax(0, 1fr))}.lg\:grid-cols-7{grid-template-columns:repeat(7, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}}@media (min-width: 1280px){.xl\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}}</style></head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 antialiased">
+
+  <!-- ヘッダー -->
+  <header class="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center shadow-sm">
+          <!-- ギターヘッド風アイコン SVG -->
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">
+            Chord Voicing Explorer
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
+            0–22フレット全押弦パターン自動計算 &amp; 試聴ツール
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- 試聴モード切替 -->
+        <button id="strumModeBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors" title="クリック時の再生方法を切り替え">
+          <svg class="w-3.5 h-3.5 text-sky-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span id="strumModeLabel">アルペジオ</span>
+        </button>
+
+        <!-- ダーク/ライト切替ボタン -->
+        <button id="themeToggle" type="button" aria-label="テーマ切り替え" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+          <!-- Sun Icon -->
+          <svg id="iconSun" class="w-4 h-4 hidden dark:block text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <!-- Moon Icon -->
+          <svg id="iconMoon" class="w-4 h-4 block dark:hidden text-slate-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- キー / ダイアトニックコード＆おすすめカポ位置パネル -->
+    <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 shadow-sm p-4 sm:p-6 space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-sm text-white">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-sm sm:text-base font-bold tracking-tight">キー / ダイアトニックコード＆おすすめカポ位置</h2>
+            <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
+              コードをクリックすると下のボイシング探索ツールに即座に反映されます
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <!-- キー選択 -->
+          <label class="flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-slate-300">
+            <span>キー</span>
+            <select id="keyRootSelect" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500"><option value="0">C</option><option value="1">C#/Db</option><option value="2">D</option><option value="3">Eb/D#</option><option value="4">E</option><option value="5">F</option><option value="6">F#/Gb</option><option value="7">G</option><option value="8">Ab/G#</option><option value="9">A</option><option value="10">Bb/A#</option><option value="11">B</option></select>
+          </label>
+
+          <!-- スケール選択 -->
+          <select id="keyScaleSelect" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-2.5 py-1.5 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="major">メジャー (Major)</option>
+            <option value="minor">ナチュラルマイナー (Minor)</option>
+          </select>
+
+          <!-- トライアド / 7th 切替 -->
+          <div class="inline-flex rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-950 p-0.5">
+            <button id="diatonicTriadBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 shadow-sm">
+              トライアド
+            </button>
+            <button id="diatonicSeventhBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200">
+              セブンス (7th)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ダイアトニックコード一覧 (7つ) -->
+      <div class="space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            ダイアトニックコード（<span id="diatonicKeyLabel" class="text-slate-800 dark:text-slate-200">A Major</span>）
+          </div>
+          <div class="flex items-center gap-3 text-[10px] sm:text-[11px] font-medium text-slate-500 dark:text-slate-400">
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>T: トニック</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span>S: サブドミナント</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span>D: ドミナント</span>
+          </div>
+        </div>
+        <div id="diatonicChordsGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2"><button type="button" class="flex flex-col items-start justify-between p-2.5 rounded-xl border text-left transition-all border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 hover:border-emerald-400 dark:hover:border-emerald-500">
+          <div class="w-full flex items-center justify-between gap-1 mb-1">
+            <span class="text-[11px] font-bold font-mono text-slate-500 dark:text-slate-400">I</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.2 rounded border bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30">T</span>
+          </div>
+          <div class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 leading-tight">A</div>
+        </button><button type="button" class="flex flex-col items-start justify-between p-2.5 rounded-xl border text-left transition-all border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 hover:border-emerald-400 dark:hover:border-emerald-500">
+          <div class="w-full flex items-center justify-between gap-1 mb-1">
+            <span class="text-[11px] font-bold font-mono text-slate-500 dark:text-slate-400">ii</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.2 rounded border bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30">S</span>
+          </div>
+          <div class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 leading-tight">Bm</div>
+        </button><button type="button" class="flex flex-col items-start justify-between p-2.5 rounded-xl border text-left transition-all border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 hover:border-emerald-400 dark:hover:border-emerald-500">
+          <div class="w-full flex items-center justify-between gap-1 mb-1">
+            <span class="text-[11px] font-bold font-mono text-slate-500 dark:text-slate-400">iii</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.2 rounded border bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30">T</span>
+          </div>
+          <div class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 leading-tight">C#m</div>
+        </button><button type="button" class="flex flex-col items-start justify-between p-2.5 rounded-xl border text-left transition-all border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 hover:border-emerald-400 dark:hover:border-emerald-500">
+          <div class="w-full flex items-center justify-between gap-1 mb-1">
+            <span class="text-[11px] font-bold font-mono text-slate-500 dark:text-slate-400">IV</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.2 rounded border bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30">S</span>
+          </div>
+          <div class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 leading-tight">D</div>
+        </button><button type="button" class="flex flex-col items-start justify-between p-2.5 rounded-xl border text-left transition-all border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 hover:border-emerald-400 dark:hover:border-emerald-500">
+          <div class="w-full flex items-center justify-between gap-1 mb-1">
+            <span class="text-[11px] font-bold font-mono text-slate-500 dark:text-slate-400">V</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.2 rounded border bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30">D</span>
+          </div>
+          <div class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 leading-tight">E</div>
+        </button><button type="button" class="flex flex-col items-start justify-between p-2.5 rounded-xl border text-left transition-all border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 hover:border-emerald-400 dark:hover:border-emerald-500">
+          <div class="w-full flex items-center justify-between gap-1 mb-1">
+            <span class="text-[11px] font-bold font-mono text-slate-500 dark:text-slate-400">vi</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.2 rounded border bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30">T</span>
+          </div>
+          <div class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 leading-tight">F#m</div>
+        </button><button type="button" class="flex flex-col items-start justify-between p-2.5 rounded-xl border text-left transition-all border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 hover:border-emerald-400 dark:hover:border-emerald-500">
+          <div class="w-full flex items-center justify-between gap-1 mb-1">
+            <span class="text-[11px] font-bold font-mono text-slate-500 dark:text-slate-400">vii°</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.2 rounded border bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30">D</span>
+          </div>
+          <div class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 leading-tight">Abdim</div>
+        </button></div>
+      </div>
+
+      <!-- おすすめカポ位置 -->
+      <div class="pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            おすすめカポ位置（0–9F・オープンコードの弾きやすさ順）
+          </div>
+          <span id="selectedCapoInfo" class="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium"></span>
+        </div>
+        <div id="capoRecommendationsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-2.5"><button type="button" class="text-left p-3 rounded-xl border transition-all space-y-1.5 border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 hover:border-emerald-400">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold font-mono text-slate-400">#1</span>
+              <span class="text-sm font-bold text-slate-800 dark:text-slate-100">カポ 2F</span>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500 text-white">最優先</span>
+          </div>
+          <div class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+            フォームキー: G
+          </div>
+          <div class="text-[11px] font-mono text-slate-600 dark:text-slate-400 leading-relaxed break-words">
+            G, Am, Bm, C, D, Em, F#dim
+          </div>
+        </button><button type="button" class="text-left p-3 rounded-xl border transition-all space-y-1.5 border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 hover:border-emerald-400">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold font-mono text-slate-400">#2</span>
+              <span class="text-sm font-bold text-slate-800 dark:text-slate-100">カポなし (0F)</span>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/30">おすすめ</span>
+          </div>
+          <div class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+            フォームキー: A
+          </div>
+          <div class="text-[11px] font-mono text-slate-600 dark:text-slate-400 leading-relaxed break-words">
+            A, Bm, C#m, D, E, F#m, Abdim
+          </div>
+        </button><button type="button" class="text-left p-3 rounded-xl border transition-all space-y-1.5 border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 hover:border-emerald-400">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold font-mono text-slate-400">#3</span>
+              <span class="text-sm font-bold text-slate-800 dark:text-slate-100">カポ 9F</span>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500 text-white">最優先</span>
+          </div>
+          <div class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+            フォームキー: C
+          </div>
+          <div class="text-[11px] font-mono text-slate-600 dark:text-slate-400 leading-relaxed break-words">
+            C, Dm, Em, F, G, Am, Bdim
+          </div>
+        </button></div>
+      </div>
+    </section>
+
+    <!-- コントロールパネル -->
+    <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 shadow-sm p-4 sm:p-6 space-y-5">
+
+      <!-- 上段: コード表示 & チューニング -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+        <div class="flex flex-wrap items-baseline gap-3">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">選択中のコード</span>
+          <div id="selectedChordDisplay" class="text-3xl sm:text-4xl font-bold tracking-tight text-sky-600 dark:text-sky-400">C</div>
+          <div id="chordNotesDisplay" class="flex flex-wrap gap-1.5 items-center ml-1"><span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30">C(R)</span><span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">E(3)</span><span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">G(5)</span></div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">
+            <span>チューニング</span>
+            <select id="tuningSelect" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-500">
+              <option value="standard">Standard (E-A-D-G-B-E)</option>
+              <option value="dropD">Drop D (D-A-D-G-B-E)</option>
+              <option value="dadgad">DADGAD (D-A-D-G-A-D)</option>
+              <option value="halfDown">半音下げ (Eb-Ab-Db-Gb-Bb-Eb)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- ルート音選択 -->
+      <div class="space-y-2">
+        <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">ルート音</div>
+        <div id="rootButtons" class="grid grid-cols-6 sm:grid-cols-12 gap-1.5 sm:gap-2"><button type="button" data-root="0" title="C" class="py-2 px-1 rounded-xl text-xs sm:text-sm font-semibold border transition-all text-center bg-sky-600 text-white border-sky-600 shadow-sm">C</button><button type="button" data-root="1" title="C#/Db" class="py-2 px-1 rounded-xl text-xs sm:text-sm font-semibold border transition-all text-center bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-sky-400">C#</button><button type="button" data-root="2" title="D" class="py-2 px-1 rounded-xl text-xs sm:text-sm font-semibold border transition-all text-center bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-sky-400">D</button><button type="button" data-root="3" title="Eb/D#" class="py-2 px-1 rounded-xl text-xs sm:text-sm font-semibold border transition-all text-center bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-sky-400">Eb</button><button type="button" data-root="4" title="E" class="py-2 px-1 rounded-xl text-xs sm:text-sm font-semibold border transition-all text-center bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-sky-400">E</button><button type="button" data-root="5" title="F" class="py-2 px-1 rounded-xl text-xs sm:text-sm font-semibold border transition-all text-center bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-sky-400">F</button><button type="button" data-root="6" title="F#/Gb" class="py-2 px-1 rounded-xl text-xs sm:text-sm font-semibold border transition-all text-center bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-sky-400">F#</button><button type="button" data-root="7" title="G" class="py-2 px-1 rounded-xl text-xs sm:text-sm font-semibold border transition-all text-center bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-sky-400">G</button><button type="button" data-root="8" title="Ab/G#" class="py-2 px-1 rounded-xl text-xs sm:text-sm font-semibold border transition-all text-center bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-sky-400">Ab</button><button type="button" data-root="9" title="A" class="py-2 px-1 rounded-xl text-xs sm:text-sm font-semibold border transition-all text-center bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-sky-400">A</button><button type="button" data-root="10" title="Bb/A#" class="py-2 px-1 rounded-xl text-xs sm:text-sm font-semibold border transition-all text-center bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-sky-400">Bb</button><button type="button" data-root="11" title="B" class="py-2 px-1 rounded-xl text-xs sm:text-sm font-semibold border transition-all text-center bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-sky-400">B</button></div>
+      </div>
+
+      <!-- コードタイプ & オンコード -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-9 space-y-2">
+          <div class="text-xs font-semibold text-slate-500 dark:text-slate-400">コードタイプ</div>
+          <div id="chordTypeButtons" class="flex flex-wrap gap-1.5"><button type="button" data-type-id="maj" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-sky-600 text-white border-sky-600 shadow-sm">Maj</button><button type="button" data-type-id="m" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-sky-400">m</button><button type="button" data-type-id="7" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-sky-400">7</button><button type="button" data-type-id="maj7" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-sky-400">maj7</button><button type="button" data-type-id="m7" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-sky-400">m7</button><button type="button" data-type-id="sus4" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-sky-400">sus4</button><button type="button" data-type-id="sus2" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-sky-400">sus2</button><button type="button" data-type-id="dim" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-sky-400">dim</button><button type="button" data-type-id="aug" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-sky-400">aug</button><button type="button" data-type-id="6" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-sky-400">6</button><button type="button" data-type-id="m6" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-sky-400">m6</button><button type="button" data-type-id="add9" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-sky-400">add9</button><button type="button" data-type-id="9" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-sky-400">9</button><button type="button" data-type-id="m9" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-sky-400">m9</button><button type="button" data-type-id="maj9" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-sky-400">maj9</button><button type="button" data-type-id="m7b5" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-sky-400">m7b5</button><button type="button" data-type-id="7b9" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-sky-400">7b9</button></div>
+        </div>
+        <div class="lg:col-span-3 space-y-2">
+          <label for="bassSelect" class="block text-xs font-semibold text-slate-500 dark:text-slate-400">オンコード / ベース音（任意）</label>
+          <select id="bassSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <option value="-1">指定なし（ルート優先）</option>
+          <option value="0">/ C</option><option value="1">/ C#/Db</option><option value="2">/ D</option><option value="3">/ Eb/D#</option><option value="4">/ E</option><option value="5">/ F</option><option value="6">/ F#/Gb</option><option value="7">/ G</option><option value="8">/ Ab/G#</option><option value="9">/ A</option><option value="10">/ Bb/A#</option><option value="11">/ B</option></select>
+        </div>
+      </div>
+
+      <!-- 詳細フィルター & ソート -->
+      <div class="pt-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+        <!-- フレット範囲 -->
+        <label class="space-y-1">
+          <span class="block text-xs font-medium text-slate-500 dark:text-slate-400">フレット範囲</span>
+          <select id="fretRangeSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <option value="0-22">0–22F（全体）</option>
+            <option value="0-5">0–5F（ローコード）</option>
+            <option value="5-12">5–12F（ミドル）</option>
+            <option value="12-22">12–22F（ハイフレット）</option>
+          </select>
+        </label>
+
+        <!-- 最大ストレッチ -->
+        <label class="space-y-1">
+          <span class="block text-xs font-medium text-slate-500 dark:text-slate-400">最大ストレッチ幅</span>
+          <select id="maxStretchSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <option value="3">3フレット以内（楽）</option>
+            <option value="4" selected="">4フレット以内（標準）</option>
+            <option value="5">5フレット以内（広め）</option>
+          </select>
+        </label>
+
+        <!-- 最小鳴らす弦数 -->
+        <label class="space-y-1">
+          <span class="block text-xs font-medium text-slate-500 dark:text-slate-400">最小の鳴らす弦数</span>
+          <select id="minStringsSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <option value="3">3本以上（トライアド等）</option>
+            <option value="4" selected="">4本以上（標準）</option>
+            <option value="5">5本以上（フルコード）</option>
+            <option value="6">6本すべて</option>
+          </select>
+        </label>
+
+        <!-- ルート音の弦指定 -->
+        <label class="space-y-1">
+          <span class="block text-xs font-medium text-slate-500 dark:text-slate-400">ルート音の弦</span>
+          <select id="rootStringSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <option value="-1">指定なし</option>
+            <option value="0">6弦ルート</option>
+            <option value="1">5弦ルート</option>
+            <option value="2">4弦ルート</option>
+            <option value="3">3弦ルート</option>
+            <option value="4">2弦ルート</option>
+            <option value="5">1弦ルート</option>
+          </select>
+        </label>
+
+        <!-- ソート順 -->
+        <label class="space-y-1">
+          <span class="block text-xs font-medium text-slate-500 dark:text-slate-400">並び順</span>
+          <select id="sortSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <option value="lowFret">低フレット順</option>
+            <option value="stretch">ストレッチが狭い順</option>
+            <option value="stringsDesc">鳴らす弦が多い順</option>
+          </select>
+        </label>
+
+        <!-- チェックボックス群 -->
+        <div class="flex flex-col justify-center gap-2 pt-1 sm:pt-4">
+          <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer">
+            <input id="allowMuteCheck" type="checkbox" checked="" class="w-4 h-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500">
+            <span>ミュート弦（×）を許容</span>
+          </label>
+          <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer">
+            <input id="bassRootOnlyCheck" type="checkbox" checked="" class="w-4 h-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500">
+            <span>最低音をルート/ベース音に限定</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 結果ヘッダー -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <h2 class="text-sm sm:text-base font-semibold">
+          検索結果: <span id="resultCount" class="text-sky-600 dark:text-sky-400 font-bold">64</span> パターン
+        </h2>
+        <span id="calcTime" class="text-xs text-slate-400 font-mono">(0 ms)</span>
+      </div>
+      <div class="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> ルート音 (R)
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block"></span> 構成音
+        </span>
+        <span class="hidden sm:inline">カードをクリックして試聴</span>
+      </div>
+    </div>
+
+    <!-- ボイシング一覧グリッド -->
+    <section id="resultsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"><button type="button" class="chord-card text-left w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-sky-500/70 dark:hover:border-sky-500/70 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              1F–3F
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              #1 / ストレッチ: 3F幅
+            </span>
+          </div>
+          <div class="my-1">
+            <svg viewBox="0 0 180 165" class="w-full h-auto max-w-[180px] mx-auto select-none"><line x1="30" y1="28" x2="156" y2="28" class="stroke-slate-800 dark:stroke-slate-100" stroke-width="4" stroke-linecap="round"></line><line x1="30" y1="52" x2="156" y2="52" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="76" x2="156" y2="76" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="100" x2="156" y2="100" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="124" x2="156" y2="124" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="148" x2="156" y2="148" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="28" x2="30" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.80"></line><line x1="55.2" y1="28" x2="55.2" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.64"></line><line x1="80.4" y1="28" x2="80.4" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.48"></line><line x1="105.6" y1="28" x2="105.6" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.32"></line><line x1="130.8" y1="28" x2="130.8" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.16"></line><line x1="156" y1="28" x2="156" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.00"></line><text x="30" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="55.2" cy="88" r="8.5" class="fill-rose-500"></circle><text x="55.2" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="80.4" cy="64" r="8.5" class="fill-sky-500"></circle><text x="80.4" y="67.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">E</text><circle cx="105.6" cy="14" r="5" fill="none" class="stroke-sky-500" stroke-width="2"></circle><circle cx="130.8" cy="40" r="8.5" class="fill-rose-500"></circle><text x="130.8" y="43.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="156" cy="14" r="5" fill="none" class="stroke-sky-500" stroke-width="2"></circle></svg>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">構成音</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono">C, E, G</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">低音からの度数</span>
+              <span class="font-semibold text-sky-600 dark:text-sky-400 font-mono">R - 3 - 5 - R - 3</span>
+            </div>
+          </div>
+        </button><button type="button" class="chord-card text-left w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-sky-500/70 dark:hover:border-sky-500/70 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              1F–3F
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              #2 / ストレッチ: 3F幅
+            </span>
+          </div>
+          <div class="my-1">
+            <svg viewBox="0 0 180 165" class="w-full h-auto max-w-[180px] mx-auto select-none"><line x1="30" y1="28" x2="156" y2="28" class="stroke-slate-800 dark:stroke-slate-100" stroke-width="4" stroke-linecap="round"></line><line x1="30" y1="52" x2="156" y2="52" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="76" x2="156" y2="76" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="100" x2="156" y2="100" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="124" x2="156" y2="124" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="148" x2="156" y2="148" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="28" x2="30" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.80"></line><line x1="55.2" y1="28" x2="55.2" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.64"></line><line x1="80.4" y1="28" x2="80.4" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.48"></line><line x1="105.6" y1="28" x2="105.6" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.32"></line><line x1="130.8" y1="28" x2="130.8" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.16"></line><line x1="156" y1="28" x2="156" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.00"></line><text x="30" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="55.2" cy="88" r="8.5" class="fill-rose-500"></circle><text x="55.2" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="80.4" cy="64" r="8.5" class="fill-sky-500"></circle><text x="80.4" y="67.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">E</text><circle cx="105.6" cy="14" r="5" fill="none" class="stroke-sky-500" stroke-width="2"></circle><circle cx="130.8" cy="40" r="8.5" class="fill-rose-500"></circle><text x="130.8" y="43.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="156" cy="88" r="8.5" class="fill-sky-500"></circle><text x="156" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">G</text></svg>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">構成音</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono">C, E, G</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">低音からの度数</span>
+              <span class="font-semibold text-sky-600 dark:text-sky-400 font-mono">R - 3 - 5 - R - 5</span>
+            </div>
+          </div>
+        </button><button type="button" class="chord-card text-left w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-sky-500/70 dark:hover:border-sky-500/70 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              1F–3F
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              #3 / ストレッチ: 3F幅
+            </span>
+          </div>
+          <div class="my-1">
+            <svg viewBox="0 0 180 165" class="w-full h-auto max-w-[180px] mx-auto select-none"><line x1="30" y1="28" x2="156" y2="28" class="stroke-slate-800 dark:stroke-slate-100" stroke-width="4" stroke-linecap="round"></line><line x1="30" y1="52" x2="156" y2="52" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="76" x2="156" y2="76" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="100" x2="156" y2="100" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="124" x2="156" y2="124" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="148" x2="156" y2="148" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="28" x2="30" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.80"></line><line x1="55.2" y1="28" x2="55.2" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.64"></line><line x1="80.4" y1="28" x2="80.4" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.48"></line><line x1="105.6" y1="28" x2="105.6" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.32"></line><line x1="130.8" y1="28" x2="130.8" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.16"></line><line x1="156" y1="28" x2="156" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.00"></line><text x="30" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="55.2" cy="88" r="8.5" class="fill-rose-500"></circle><text x="55.2" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><text x="80.4" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="105.6" cy="14" r="5" fill="none" class="stroke-sky-500" stroke-width="2"></circle><circle cx="130.8" cy="40" r="8.5" class="fill-rose-500"></circle><text x="130.8" y="43.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="156" cy="14" r="5" fill="none" class="stroke-sky-500" stroke-width="2"></circle></svg>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">構成音</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono">C, G, E</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">低音からの度数</span>
+              <span class="font-semibold text-sky-600 dark:text-sky-400 font-mono">R - 5 - R - 3</span>
+            </div>
+          </div>
+        </button><button type="button" class="chord-card text-left w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-sky-500/70 dark:hover:border-sky-500/70 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              1F–3F
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              #4 / ストレッチ: 3F幅
+            </span>
+          </div>
+          <div class="my-1">
+            <svg viewBox="0 0 180 165" class="w-full h-auto max-w-[180px] mx-auto select-none"><line x1="30" y1="28" x2="156" y2="28" class="stroke-slate-800 dark:stroke-slate-100" stroke-width="4" stroke-linecap="round"></line><line x1="30" y1="52" x2="156" y2="52" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="76" x2="156" y2="76" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="100" x2="156" y2="100" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="124" x2="156" y2="124" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="148" x2="156" y2="148" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="28" x2="30" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.80"></line><line x1="55.2" y1="28" x2="55.2" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.64"></line><line x1="80.4" y1="28" x2="80.4" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.48"></line><line x1="105.6" y1="28" x2="105.6" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.32"></line><line x1="130.8" y1="28" x2="130.8" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.16"></line><line x1="156" y1="28" x2="156" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.00"></line><text x="30" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="55.2" cy="88" r="8.5" class="fill-rose-500"></circle><text x="55.2" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="80.4" cy="64" r="8.5" class="fill-sky-500"></circle><text x="80.4" y="67.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">E</text><text x="105.6" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="130.8" cy="40" r="8.5" class="fill-rose-500"></circle><text x="130.8" y="43.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="156" cy="88" r="8.5" class="fill-sky-500"></circle><text x="156" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">G</text></svg>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">構成音</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono">C, E, G</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">低音からの度数</span>
+              <span class="font-semibold text-sky-600 dark:text-sky-400 font-mono">R - 3 - R - 5</span>
+            </div>
+          </div>
+        </button><button type="button" class="chord-card text-left w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-sky-500/70 dark:hover:border-sky-500/70 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              1F–3F
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              #5 / ストレッチ: 3F幅
+            </span>
+          </div>
+          <div class="my-1">
+            <svg viewBox="0 0 180 165" class="w-full h-auto max-w-[180px] mx-auto select-none"><line x1="30" y1="28" x2="156" y2="28" class="stroke-slate-800 dark:stroke-slate-100" stroke-width="4" stroke-linecap="round"></line><line x1="30" y1="52" x2="156" y2="52" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="76" x2="156" y2="76" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="100" x2="156" y2="100" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="124" x2="156" y2="124" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="148" x2="156" y2="148" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="28" x2="30" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.80"></line><line x1="55.2" y1="28" x2="55.2" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.64"></line><line x1="80.4" y1="28" x2="80.4" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.48"></line><line x1="105.6" y1="28" x2="105.6" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.32"></line><line x1="130.8" y1="28" x2="130.8" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.16"></line><line x1="156" y1="28" x2="156" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.00"></line><text x="30" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="55.2" cy="88" r="8.5" class="fill-rose-500"></circle><text x="55.2" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="80.4" cy="64" r="8.5" class="fill-sky-500"></circle><text x="80.4" y="67.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">E</text><circle cx="105.6" cy="14" r="5" fill="none" class="stroke-sky-500" stroke-width="2"></circle><circle cx="130.8" cy="40" r="8.5" class="fill-rose-500"></circle><text x="130.8" y="43.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><text x="156" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text></svg>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">構成音</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono">C, E, G</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">低音からの度数</span>
+              <span class="font-semibold text-sky-600 dark:text-sky-400 font-mono">R - 3 - 5 - R</span>
+            </div>
+          </div>
+        </button><button type="button" class="chord-card text-left w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-sky-500/70 dark:hover:border-sky-500/70 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              2F–5F
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              #6 / ストレッチ: 4F幅
+            </span>
+          </div>
+          <div class="my-1">
+            <svg viewBox="0 0 180 165" class="w-full h-auto max-w-[180px] mx-auto select-none"><line x1="30" y1="28" x2="156" y2="28" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.5"></line><text x="22" y="43.6" text-anchor="end" class="fill-slate-500 dark:fill-slate-400 text-[11px] font-bold font-mono">2F</text><line x1="30" y1="52" x2="156" y2="52" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="76" x2="156" y2="76" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="100" x2="156" y2="100" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="124" x2="156" y2="124" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="148" x2="156" y2="148" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="28" x2="30" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.80"></line><line x1="55.2" y1="28" x2="55.2" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.64"></line><line x1="80.4" y1="28" x2="80.4" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.48"></line><line x1="105.6" y1="28" x2="105.6" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.32"></line><line x1="130.8" y1="28" x2="130.8" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.16"></line><line x1="156" y1="28" x2="156" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.00"></line><text x="30" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="55.2" cy="64" r="8.5" class="fill-rose-500"></circle><text x="55.2" y="67.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="80.4" cy="40" r="8.5" class="fill-sky-500"></circle><text x="80.4" y="43.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">E</text><circle cx="105.6" cy="14" r="5" fill="none" class="stroke-sky-500" stroke-width="2"></circle><circle cx="130.8" cy="112" r="8.5" class="fill-sky-500"></circle><text x="130.8" y="115.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">E</text><circle cx="156" cy="14" r="5" fill="none" class="stroke-sky-500" stroke-width="2"></circle></svg>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">構成音</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono">C, E, G</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">低音からの度数</span>
+              <span class="font-semibold text-sky-600 dark:text-sky-400 font-mono">R - 3 - 5 - 3 - 3</span>
+            </div>
+          </div>
+        </button><button type="button" class="chord-card text-left w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-sky-500/70 dark:hover:border-sky-500/70 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              2F–5F
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              #7 / ストレッチ: 4F幅
+            </span>
+          </div>
+          <div class="my-1">
+            <svg viewBox="0 0 180 165" class="w-full h-auto max-w-[180px] mx-auto select-none"><line x1="30" y1="28" x2="156" y2="28" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.5"></line><text x="22" y="43.6" text-anchor="end" class="fill-slate-500 dark:fill-slate-400 text-[11px] font-bold font-mono">2F</text><line x1="30" y1="52" x2="156" y2="52" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="76" x2="156" y2="76" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="100" x2="156" y2="100" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="124" x2="156" y2="124" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="148" x2="156" y2="148" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="28" x2="30" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.80"></line><line x1="55.2" y1="28" x2="55.2" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.64"></line><line x1="80.4" y1="28" x2="80.4" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.48"></line><line x1="105.6" y1="28" x2="105.6" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.32"></line><line x1="130.8" y1="28" x2="130.8" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.16"></line><line x1="156" y1="28" x2="156" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.00"></line><text x="30" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="55.2" cy="64" r="8.5" class="fill-rose-500"></circle><text x="55.2" y="67.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="80.4" cy="40" r="8.5" class="fill-sky-500"></circle><text x="80.4" y="43.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">E</text><circle cx="105.6" cy="14" r="5" fill="none" class="stroke-sky-500" stroke-width="2"></circle><circle cx="130.8" cy="112" r="8.5" class="fill-sky-500"></circle><text x="130.8" y="115.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">E</text><circle cx="156" cy="64" r="8.5" class="fill-sky-500"></circle><text x="156" y="67.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">G</text></svg>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">構成音</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono">C, E, G</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">低音からの度数</span>
+              <span class="font-semibold text-sky-600 dark:text-sky-400 font-mono">R - 3 - 5 - 3 - 5</span>
+            </div>
+          </div>
+        </button><button type="button" class="chord-card text-left w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-sky-500/70 dark:hover:border-sky-500/70 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              2F–5F
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              #8 / ストレッチ: 4F幅
+            </span>
+          </div>
+          <div class="my-1">
+            <svg viewBox="0 0 180 165" class="w-full h-auto max-w-[180px] mx-auto select-none"><line x1="30" y1="28" x2="156" y2="28" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.5"></line><text x="22" y="43.6" text-anchor="end" class="fill-slate-500 dark:fill-slate-400 text-[11px] font-bold font-mono">2F</text><line x1="30" y1="52" x2="156" y2="52" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="76" x2="156" y2="76" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="100" x2="156" y2="100" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="124" x2="156" y2="124" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="148" x2="156" y2="148" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="28" x2="30" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.80"></line><line x1="55.2" y1="28" x2="55.2" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.64"></line><line x1="80.4" y1="28" x2="80.4" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.48"></line><line x1="105.6" y1="28" x2="105.6" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.32"></line><line x1="130.8" y1="28" x2="130.8" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.16"></line><line x1="156" y1="28" x2="156" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.00"></line><text x="30" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="55.2" cy="64" r="8.5" class="fill-rose-500"></circle><text x="55.2" y="67.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="80.4" cy="40" r="8.5" class="fill-sky-500"></circle><text x="80.4" y="43.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">E</text><circle cx="105.6" cy="112" r="8.5" class="fill-rose-500"></circle><text x="105.6" y="115.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="130.8" cy="112" r="8.5" class="fill-sky-500"></circle><text x="130.8" y="115.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">E</text><circle cx="156" cy="64" r="8.5" class="fill-sky-500"></circle><text x="156" y="67.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">G</text></svg>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">構成音</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono">C, E, G</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">低音からの度数</span>
+              <span class="font-semibold text-sky-600 dark:text-sky-400 font-mono">R - 3 - R - 3 - 5</span>
+            </div>
+          </div>
+        </button><button type="button" class="chord-card text-left w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-sky-500/70 dark:hover:border-sky-500/70 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              2F–3F
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              #9 / ストレッチ: 2F幅
+            </span>
+          </div>
+          <div class="my-1">
+            <svg viewBox="0 0 180 165" class="w-full h-auto max-w-[180px] mx-auto select-none"><line x1="30" y1="28" x2="156" y2="28" class="stroke-slate-800 dark:stroke-slate-100" stroke-width="4" stroke-linecap="round"></line><line x1="30" y1="52" x2="156" y2="52" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="76" x2="156" y2="76" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="100" x2="156" y2="100" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="124" x2="156" y2="124" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="148" x2="156" y2="148" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="28" x2="30" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.80"></line><line x1="55.2" y1="28" x2="55.2" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.64"></line><line x1="80.4" y1="28" x2="80.4" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.48"></line><line x1="105.6" y1="28" x2="105.6" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.32"></line><line x1="130.8" y1="28" x2="130.8" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.16"></line><line x1="156" y1="28" x2="156" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.00"></line><text x="30" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="55.2" cy="88" r="8.5" class="fill-rose-500"></circle><text x="55.2" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="80.4" cy="64" r="8.5" class="fill-sky-500"></circle><text x="80.4" y="67.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">E</text><circle cx="105.6" cy="14" r="5" fill="none" class="stroke-sky-500" stroke-width="2"></circle><text x="130.8" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="156" cy="14" r="5" fill="none" class="stroke-sky-500" stroke-width="2"></circle></svg>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">構成音</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono">C, E, G</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">低音からの度数</span>
+              <span class="font-semibold text-sky-600 dark:text-sky-400 font-mono">R - 3 - 5 - 3</span>
+            </div>
+          </div>
+        </button><button type="button" class="chord-card text-left w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-sky-500/70 dark:hover:border-sky-500/70 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              2F–3F
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              #10 / ストレッチ: 2F幅
+            </span>
+          </div>
+          <div class="my-1">
+            <svg viewBox="0 0 180 165" class="w-full h-auto max-w-[180px] mx-auto select-none"><line x1="30" y1="28" x2="156" y2="28" class="stroke-slate-800 dark:stroke-slate-100" stroke-width="4" stroke-linecap="round"></line><line x1="30" y1="52" x2="156" y2="52" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="76" x2="156" y2="76" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="100" x2="156" y2="100" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="124" x2="156" y2="124" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="148" x2="156" y2="148" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="28" x2="30" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.80"></line><line x1="55.2" y1="28" x2="55.2" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.64"></line><line x1="80.4" y1="28" x2="80.4" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.48"></line><line x1="105.6" y1="28" x2="105.6" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.32"></line><line x1="130.8" y1="28" x2="130.8" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.16"></line><line x1="156" y1="28" x2="156" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.00"></line><text x="30" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="55.2" cy="88" r="8.5" class="fill-rose-500"></circle><text x="55.2" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="80.4" cy="64" r="8.5" class="fill-sky-500"></circle><text x="80.4" y="67.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">E</text><circle cx="105.6" cy="14" r="5" fill="none" class="stroke-sky-500" stroke-width="2"></circle><text x="130.8" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="156" cy="88" r="8.5" class="fill-sky-500"></circle><text x="156" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">G</text></svg>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">構成音</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono">C, E, G</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">低音からの度数</span>
+              <span class="font-semibold text-sky-600 dark:text-sky-400 font-mono">R - 3 - 5 - 5</span>
+            </div>
+          </div>
+        </button><button type="button" class="chord-card text-left w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-sky-500/70 dark:hover:border-sky-500/70 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              2F–5F
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              #11 / ストレッチ: 4F幅
+            </span>
+          </div>
+          <div class="my-1">
+            <svg viewBox="0 0 180 165" class="w-full h-auto max-w-[180px] mx-auto select-none"><line x1="30" y1="28" x2="156" y2="28" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.5"></line><text x="22" y="43.6" text-anchor="end" class="fill-slate-500 dark:fill-slate-400 text-[11px] font-bold font-mono">2F</text><line x1="30" y1="52" x2="156" y2="52" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="76" x2="156" y2="76" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="100" x2="156" y2="100" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="124" x2="156" y2="124" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="148" x2="156" y2="148" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="28" x2="30" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.80"></line><line x1="55.2" y1="28" x2="55.2" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.64"></line><line x1="80.4" y1="28" x2="80.4" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.48"></line><line x1="105.6" y1="28" x2="105.6" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.32"></line><line x1="130.8" y1="28" x2="130.8" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.16"></line><line x1="156" y1="28" x2="156" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.00"></line><text x="30" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="55.2" cy="64" r="8.5" class="fill-rose-500"></circle><text x="55.2" y="67.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="80.4" cy="40" r="8.5" class="fill-sky-500"></circle><text x="80.4" y="43.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">E</text><text x="105.6" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="130.8" cy="112" r="8.5" class="fill-sky-500"></circle><text x="130.8" y="115.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">E</text><circle cx="156" cy="64" r="8.5" class="fill-sky-500"></circle><text x="156" y="67.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">G</text></svg>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">構成音</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono">C, E, G</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">低音からの度数</span>
+              <span class="font-semibold text-sky-600 dark:text-sky-400 font-mono">R - 3 - 3 - 5</span>
+            </div>
+          </div>
+        </button><button type="button" class="chord-card text-left w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-sky-500/70 dark:hover:border-sky-500/70 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              2F–5F
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              #12 / ストレッチ: 4F幅
+            </span>
+          </div>
+          <div class="my-1">
+            <svg viewBox="0 0 180 165" class="w-full h-auto max-w-[180px] mx-auto select-none"><line x1="30" y1="28" x2="156" y2="28" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.5"></line><text x="22" y="43.6" text-anchor="end" class="fill-slate-500 dark:fill-slate-400 text-[11px] font-bold font-mono">2F</text><line x1="30" y1="52" x2="156" y2="52" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="76" x2="156" y2="76" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="100" x2="156" y2="100" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="124" x2="156" y2="124" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="148" x2="156" y2="148" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="28" x2="30" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.80"></line><line x1="55.2" y1="28" x2="55.2" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.64"></line><line x1="80.4" y1="28" x2="80.4" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.48"></line><line x1="105.6" y1="28" x2="105.6" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.32"></line><line x1="130.8" y1="28" x2="130.8" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.16"></line><line x1="156" y1="28" x2="156" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.00"></line><text x="30" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="55.2" cy="64" r="8.5" class="fill-rose-500"></circle><text x="55.2" y="67.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="80.4" cy="40" r="8.5" class="fill-sky-500"></circle><text x="80.4" y="43.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">E</text><circle cx="105.6" cy="14" r="5" fill="none" class="stroke-sky-500" stroke-width="2"></circle><circle cx="130.8" cy="112" r="8.5" class="fill-sky-500"></circle><text x="130.8" y="115.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">E</text><text x="156" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text></svg>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">構成音</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono">C, E, G</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">低音からの度数</span>
+              <span class="font-semibold text-sky-600 dark:text-sky-400 font-mono">R - 3 - 5 - 3</span>
+            </div>
+          </div>
+        </button><button type="button" class="chord-card text-left w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-sky-500/70 dark:hover:border-sky-500/70 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              2F–5F
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              #13 / ストレッチ: 4F幅
+            </span>
+          </div>
+          <div class="my-1">
+            <svg viewBox="0 0 180 165" class="w-full h-auto max-w-[180px] mx-auto select-none"><line x1="30" y1="28" x2="156" y2="28" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.5"></line><text x="22" y="43.6" text-anchor="end" class="fill-slate-500 dark:fill-slate-400 text-[11px] font-bold font-mono">2F</text><line x1="30" y1="52" x2="156" y2="52" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="76" x2="156" y2="76" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="100" x2="156" y2="100" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="124" x2="156" y2="124" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="148" x2="156" y2="148" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="28" x2="30" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.80"></line><line x1="55.2" y1="28" x2="55.2" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.64"></line><line x1="80.4" y1="28" x2="80.4" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.48"></line><line x1="105.6" y1="28" x2="105.6" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.32"></line><line x1="130.8" y1="28" x2="130.8" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.16"></line><line x1="156" y1="28" x2="156" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.00"></line><text x="30" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="55.2" cy="64" r="8.5" class="fill-rose-500"></circle><text x="55.2" y="67.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="80.4" cy="40" r="8.5" class="fill-sky-500"></circle><text x="80.4" y="43.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">E</text><circle cx="105.6" cy="112" r="8.5" class="fill-rose-500"></circle><text x="105.6" y="115.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><text x="130.8" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="156" cy="64" r="8.5" class="fill-sky-500"></circle><text x="156" y="67.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">G</text></svg>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">構成音</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono">C, E, G</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">低音からの度数</span>
+              <span class="font-semibold text-sky-600 dark:text-sky-400 font-mono">R - 3 - R - 5</span>
+            </div>
+          </div>
+        </button><button type="button" class="chord-card text-left w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-sky-500/70 dark:hover:border-sky-500/70 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              3F–5F
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              #14 / ストレッチ: 3F幅
+            </span>
+          </div>
+          <div class="my-1">
+            <svg viewBox="0 0 180 165" class="w-full h-auto max-w-[180px] mx-auto select-none"><line x1="30" y1="28" x2="156" y2="28" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.5"></line><text x="22" y="43.6" text-anchor="end" class="fill-slate-500 dark:fill-slate-400 text-[11px] font-bold font-mono">3F</text><line x1="30" y1="52" x2="156" y2="52" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="76" x2="156" y2="76" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="100" x2="156" y2="100" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="124" x2="156" y2="124" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="148" x2="156" y2="148" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="28" x2="30" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.80"></line><line x1="55.2" y1="28" x2="55.2" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.64"></line><line x1="80.4" y1="28" x2="80.4" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.48"></line><line x1="105.6" y1="28" x2="105.6" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.32"></line><line x1="130.8" y1="28" x2="130.8" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.16"></line><line x1="156" y1="28" x2="156" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.00"></line><text x="30" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="55.2" cy="40" r="8.5" class="fill-rose-500"></circle><text x="55.2" y="43.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="80.4" cy="88" r="8.5" class="fill-sky-500"></circle><text x="80.4" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">G</text><circle cx="105.6" cy="14" r="5" fill="none" class="stroke-sky-500" stroke-width="2"></circle><circle cx="130.8" cy="88" r="8.5" class="fill-sky-500"></circle><text x="130.8" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">E</text><circle cx="156" cy="14" r="5" fill="none" class="stroke-sky-500" stroke-width="2"></circle></svg>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">構成音</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono">C, G, E</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">低音からの度数</span>
+              <span class="font-semibold text-sky-600 dark:text-sky-400 font-mono">R - 5 - 5 - 3 - 3</span>
+            </div>
+          </div>
+        </button><button type="button" class="chord-card text-left w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-sky-500/70 dark:hover:border-sky-500/70 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              3F–5F
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              #15 / ストレッチ: 3F幅
+            </span>
+          </div>
+          <div class="my-1">
+            <svg viewBox="0 0 180 165" class="w-full h-auto max-w-[180px] mx-auto select-none"><line x1="30" y1="28" x2="156" y2="28" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.5"></line><text x="22" y="43.6" text-anchor="end" class="fill-slate-500 dark:fill-slate-400 text-[11px] font-bold font-mono">3F</text><line x1="30" y1="52" x2="156" y2="52" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="76" x2="156" y2="76" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="100" x2="156" y2="100" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="124" x2="156" y2="124" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="148" x2="156" y2="148" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="28" x2="30" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.80"></line><line x1="55.2" y1="28" x2="55.2" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.64"></line><line x1="80.4" y1="28" x2="80.4" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.48"></line><line x1="105.6" y1="28" x2="105.6" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.32"></line><line x1="130.8" y1="28" x2="130.8" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.16"></line><line x1="156" y1="28" x2="156" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.00"></line><text x="30" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="55.2" cy="40" r="8.5" class="fill-rose-500"></circle><text x="55.2" y="43.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="80.4" cy="88" r="8.5" class="fill-sky-500"></circle><text x="80.4" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">G</text><circle cx="105.6" cy="14" r="5" fill="none" class="stroke-sky-500" stroke-width="2"></circle><circle cx="130.8" cy="88" r="8.5" class="fill-sky-500"></circle><text x="130.8" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">E</text><circle cx="156" cy="40" r="8.5" class="fill-sky-500"></circle><text x="156" y="43.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">G</text></svg>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">構成音</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono">C, G, E</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">低音からの度数</span>
+              <span class="font-semibold text-sky-600 dark:text-sky-400 font-mono">R - 5 - 5 - 3 - 5</span>
+            </div>
+          </div>
+        </button><button type="button" class="chord-card text-left w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-sky-500/70 dark:hover:border-sky-500/70 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              3F–5F
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              #16 / ストレッチ: 3F幅
+            </span>
+          </div>
+          <div class="my-1">
+            <svg viewBox="0 0 180 165" class="w-full h-auto max-w-[180px] mx-auto select-none"><line x1="30" y1="28" x2="156" y2="28" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.5"></line><text x="22" y="43.6" text-anchor="end" class="fill-slate-500 dark:fill-slate-400 text-[11px] font-bold font-mono">3F</text><line x1="30" y1="52" x2="156" y2="52" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="76" x2="156" y2="76" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="100" x2="156" y2="100" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="124" x2="156" y2="124" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="148" x2="156" y2="148" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="28" x2="30" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.80"></line><line x1="55.2" y1="28" x2="55.2" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.64"></line><line x1="80.4" y1="28" x2="80.4" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.48"></line><line x1="105.6" y1="28" x2="105.6" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.32"></line><line x1="130.8" y1="28" x2="130.8" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.16"></line><line x1="156" y1="28" x2="156" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.00"></line><text x="30" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="55.2" cy="40" r="8.5" class="fill-rose-500"></circle><text x="55.2" y="43.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="80.4" cy="88" r="8.5" class="fill-sky-500"></circle><text x="80.4" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">G</text><circle cx="105.6" cy="88" r="8.5" class="fill-rose-500"></circle><text x="105.6" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="130.8" cy="88" r="8.5" class="fill-sky-500"></circle><text x="130.8" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">E</text><circle cx="156" cy="14" r="5" fill="none" class="stroke-sky-500" stroke-width="2"></circle></svg>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">構成音</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono">C, G, E</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">低音からの度数</span>
+              <span class="font-semibold text-sky-600 dark:text-sky-400 font-mono">R - 5 - R - 3 - 3</span>
+            </div>
+          </div>
+        </button><button type="button" class="chord-card text-left w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-sky-500/70 dark:hover:border-sky-500/70 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              3F–5F
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              #17 / ストレッチ: 3F幅
+            </span>
+          </div>
+          <div class="my-1">
+            <svg viewBox="0 0 180 165" class="w-full h-auto max-w-[180px] mx-auto select-none"><line x1="30" y1="28" x2="156" y2="28" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.5"></line><text x="22" y="43.6" text-anchor="end" class="fill-slate-500 dark:fill-slate-400 text-[11px] font-bold font-mono">3F</text><line x1="30" y1="52" x2="156" y2="52" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="76" x2="156" y2="76" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="100" x2="156" y2="100" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="124" x2="156" y2="124" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="148" x2="156" y2="148" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="28" x2="30" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.80"></line><line x1="55.2" y1="28" x2="55.2" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.64"></line><line x1="80.4" y1="28" x2="80.4" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.48"></line><line x1="105.6" y1="28" x2="105.6" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.32"></line><line x1="130.8" y1="28" x2="130.8" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.16"></line><line x1="156" y1="28" x2="156" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.00"></line><text x="30" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="55.2" cy="40" r="8.5" class="fill-rose-500"></circle><text x="55.2" y="43.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="80.4" cy="88" r="8.5" class="fill-sky-500"></circle><text x="80.4" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">G</text><circle cx="105.6" cy="88" r="8.5" class="fill-rose-500"></circle><text x="105.6" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="130.8" cy="88" r="8.5" class="fill-sky-500"></circle><text x="130.8" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">E</text><circle cx="156" cy="40" r="8.5" class="fill-sky-500"></circle><text x="156" y="43.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">G</text></svg>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">構成音</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono">C, G, E</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">低音からの度数</span>
+              <span class="font-semibold text-sky-600 dark:text-sky-400 font-mono">R - 5 - R - 3 - 5</span>
+            </div>
+          </div>
+        </button><button type="button" class="chord-card text-left w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-sky-500/70 dark:hover:border-sky-500/70 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              3F–5F
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              #18 / ストレッチ: 3F幅
+            </span>
+          </div>
+          <div class="my-1">
+            <svg viewBox="0 0 180 165" class="w-full h-auto max-w-[180px] mx-auto select-none"><line x1="30" y1="28" x2="156" y2="28" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.5"></line><text x="22" y="43.6" text-anchor="end" class="fill-slate-500 dark:fill-slate-400 text-[11px] font-bold font-mono">3F</text><line x1="30" y1="52" x2="156" y2="52" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="76" x2="156" y2="76" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="100" x2="156" y2="100" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="124" x2="156" y2="124" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="148" x2="156" y2="148" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="28" x2="30" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.80"></line><line x1="55.2" y1="28" x2="55.2" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.64"></line><line x1="80.4" y1="28" x2="80.4" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.48"></line><line x1="105.6" y1="28" x2="105.6" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.32"></line><line x1="130.8" y1="28" x2="130.8" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.16"></line><line x1="156" y1="28" x2="156" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.00"></line><text x="30" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="55.2" cy="40" r="8.5" class="fill-rose-500"></circle><text x="55.2" y="43.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><text x="80.4" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="105.6" cy="14" r="5" fill="none" class="stroke-sky-500" stroke-width="2"></circle><circle cx="130.8" cy="88" r="8.5" class="fill-sky-500"></circle><text x="130.8" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">E</text><circle cx="156" cy="14" r="5" fill="none" class="stroke-sky-500" stroke-width="2"></circle></svg>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">構成音</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono">C, G, E</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">低音からの度数</span>
+              <span class="font-semibold text-sky-600 dark:text-sky-400 font-mono">R - 5 - 3 - 3</span>
+            </div>
+          </div>
+        </button><button type="button" class="chord-card text-left w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-sky-500/70 dark:hover:border-sky-500/70 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              3F–5F
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              #19 / ストレッチ: 3F幅
+            </span>
+          </div>
+          <div class="my-1">
+            <svg viewBox="0 0 180 165" class="w-full h-auto max-w-[180px] mx-auto select-none"><line x1="30" y1="28" x2="156" y2="28" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.5"></line><text x="22" y="43.6" text-anchor="end" class="fill-slate-500 dark:fill-slate-400 text-[11px] font-bold font-mono">3F</text><line x1="30" y1="52" x2="156" y2="52" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="76" x2="156" y2="76" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="100" x2="156" y2="100" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="124" x2="156" y2="124" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="148" x2="156" y2="148" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="28" x2="30" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.80"></line><line x1="55.2" y1="28" x2="55.2" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.64"></line><line x1="80.4" y1="28" x2="80.4" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.48"></line><line x1="105.6" y1="28" x2="105.6" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.32"></line><line x1="130.8" y1="28" x2="130.8" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.16"></line><line x1="156" y1="28" x2="156" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.00"></line><text x="30" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="55.2" cy="40" r="8.5" class="fill-rose-500"></circle><text x="55.2" y="43.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><text x="80.4" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="105.6" cy="14" r="5" fill="none" class="stroke-sky-500" stroke-width="2"></circle><circle cx="130.8" cy="88" r="8.5" class="fill-sky-500"></circle><text x="130.8" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">E</text><circle cx="156" cy="40" r="8.5" class="fill-sky-500"></circle><text x="156" y="43.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">G</text></svg>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">構成音</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono">C, G, E</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">低音からの度数</span>
+              <span class="font-semibold text-sky-600 dark:text-sky-400 font-mono">R - 5 - 3 - 5</span>
+            </div>
+          </div>
+        </button><button type="button" class="chord-card text-left w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-sky-500/70 dark:hover:border-sky-500/70 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              3F–5F
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              #20 / ストレッチ: 3F幅
+            </span>
+          </div>
+          <div class="my-1">
+            <svg viewBox="0 0 180 165" class="w-full h-auto max-w-[180px] mx-auto select-none"><line x1="30" y1="28" x2="156" y2="28" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.5"></line><text x="22" y="43.6" text-anchor="end" class="fill-slate-500 dark:fill-slate-400 text-[11px] font-bold font-mono">3F</text><line x1="30" y1="52" x2="156" y2="52" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="76" x2="156" y2="76" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="100" x2="156" y2="100" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="124" x2="156" y2="124" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="148" x2="156" y2="148" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="28" x2="30" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.80"></line><line x1="55.2" y1="28" x2="55.2" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.64"></line><line x1="80.4" y1="28" x2="80.4" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.48"></line><line x1="105.6" y1="28" x2="105.6" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.32"></line><line x1="130.8" y1="28" x2="130.8" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.16"></line><line x1="156" y1="28" x2="156" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.00"></line><text x="30" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="55.2" cy="40" r="8.5" class="fill-rose-500"></circle><text x="55.2" y="43.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><text x="80.4" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="105.6" cy="88" r="8.5" class="fill-rose-500"></circle><text x="105.6" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="130.8" cy="88" r="8.5" class="fill-sky-500"></circle><text x="130.8" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">E</text><circle cx="156" cy="40" r="8.5" class="fill-sky-500"></circle><text x="156" y="43.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">G</text></svg>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">構成音</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono">C, E, G</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">低音からの度数</span>
+              <span class="font-semibold text-sky-600 dark:text-sky-400 font-mono">R - R - 3 - 5</span>
+            </div>
+          </div>
+        </button><button type="button" class="chord-card text-left w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-sky-500/70 dark:hover:border-sky-500/70 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              3F–5F
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              #21 / ストレッチ: 3F幅
+            </span>
+          </div>
+          <div class="my-1">
+            <svg viewBox="0 0 180 165" class="w-full h-auto max-w-[180px] mx-auto select-none"><line x1="30" y1="28" x2="156" y2="28" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.5"></line><text x="22" y="43.6" text-anchor="end" class="fill-slate-500 dark:fill-slate-400 text-[11px] font-bold font-mono">3F</text><line x1="30" y1="52" x2="156" y2="52" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="76" x2="156" y2="76" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="100" x2="156" y2="100" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="124" x2="156" y2="124" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="148" x2="156" y2="148" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="28" x2="30" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.80"></line><line x1="55.2" y1="28" x2="55.2" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.64"></line><line x1="80.4" y1="28" x2="80.4" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.48"></line><line x1="105.6" y1="28" x2="105.6" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.32"></line><line x1="130.8" y1="28" x2="130.8" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.16"></line><line x1="156" y1="28" x2="156" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.00"></line><text x="30" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="55.2" cy="40" r="8.5" class="fill-rose-500"></circle><text x="55.2" y="43.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="80.4" cy="88" r="8.5" class="fill-sky-500"></circle><text x="80.4" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">G</text><text x="105.6" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="130.8" cy="88" r="8.5" class="fill-sky-500"></circle><text x="130.8" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">E</text><circle cx="156" cy="14" r="5" fill="none" class="stroke-sky-500" stroke-width="2"></circle></svg>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">構成音</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono">C, G, E</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">低音からの度数</span>
+              <span class="font-semibold text-sky-600 dark:text-sky-400 font-mono">R - 5 - 3 - 3</span>
+            </div>
+          </div>
+        </button><button type="button" class="chord-card text-left w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-sky-500/70 dark:hover:border-sky-500/70 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              3F–5F
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              #22 / ストレッチ: 3F幅
+            </span>
+          </div>
+          <div class="my-1">
+            <svg viewBox="0 0 180 165" class="w-full h-auto max-w-[180px] mx-auto select-none"><line x1="30" y1="28" x2="156" y2="28" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.5"></line><text x="22" y="43.6" text-anchor="end" class="fill-slate-500 dark:fill-slate-400 text-[11px] font-bold font-mono">3F</text><line x1="30" y1="52" x2="156" y2="52" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="76" x2="156" y2="76" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="100" x2="156" y2="100" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="124" x2="156" y2="124" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="148" x2="156" y2="148" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="28" x2="30" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.80"></line><line x1="55.2" y1="28" x2="55.2" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.64"></line><line x1="80.4" y1="28" x2="80.4" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.48"></line><line x1="105.6" y1="28" x2="105.6" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.32"></line><line x1="130.8" y1="28" x2="130.8" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.16"></line><line x1="156" y1="28" x2="156" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.00"></line><text x="30" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="55.2" cy="40" r="8.5" class="fill-rose-500"></circle><text x="55.2" y="43.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="80.4" cy="88" r="8.5" class="fill-sky-500"></circle><text x="80.4" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">G</text><text x="105.6" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="130.8" cy="88" r="8.5" class="fill-sky-500"></circle><text x="130.8" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">E</text><circle cx="156" cy="40" r="8.5" class="fill-sky-500"></circle><text x="156" y="43.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">G</text></svg>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">構成音</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono">C, G, E</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">低音からの度数</span>
+              <span class="font-semibold text-sky-600 dark:text-sky-400 font-mono">R - 5 - 3 - 5</span>
+            </div>
+          </div>
+        </button><button type="button" class="chord-card text-left w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-sky-500/70 dark:hover:border-sky-500/70 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              3F–5F
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              #23 / ストレッチ: 3F幅
+            </span>
+          </div>
+          <div class="my-1">
+            <svg viewBox="0 0 180 165" class="w-full h-auto max-w-[180px] mx-auto select-none"><line x1="30" y1="28" x2="156" y2="28" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.5"></line><text x="22" y="43.6" text-anchor="end" class="fill-slate-500 dark:fill-slate-400 text-[11px] font-bold font-mono">3F</text><line x1="30" y1="52" x2="156" y2="52" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="76" x2="156" y2="76" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="100" x2="156" y2="100" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="124" x2="156" y2="124" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="148" x2="156" y2="148" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="28" x2="30" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.80"></line><line x1="55.2" y1="28" x2="55.2" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.64"></line><line x1="80.4" y1="28" x2="80.4" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.48"></line><line x1="105.6" y1="28" x2="105.6" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.32"></line><line x1="130.8" y1="28" x2="130.8" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.16"></line><line x1="156" y1="28" x2="156" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.00"></line><text x="30" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="55.2" cy="40" r="8.5" class="fill-rose-500"></circle><text x="55.2" y="43.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="80.4" cy="88" r="8.5" class="fill-sky-500"></circle><text x="80.4" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">G</text><circle cx="105.6" cy="14" r="5" fill="none" class="stroke-sky-500" stroke-width="2"></circle><text x="130.8" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="156" cy="14" r="5" fill="none" class="stroke-sky-500" stroke-width="2"></circle></svg>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">構成音</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono">C, G, E</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">低音からの度数</span>
+              <span class="font-semibold text-sky-600 dark:text-sky-400 font-mono">R - 5 - 5 - 3</span>
+            </div>
+          </div>
+        </button><button type="button" class="chord-card text-left w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-sky-500/70 dark:hover:border-sky-500/70 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              3F–5F
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              #24 / ストレッチ: 3F幅
+            </span>
+          </div>
+          <div class="my-1">
+            <svg viewBox="0 0 180 165" class="w-full h-auto max-w-[180px] mx-auto select-none"><line x1="30" y1="28" x2="156" y2="28" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.5"></line><text x="22" y="43.6" text-anchor="end" class="fill-slate-500 dark:fill-slate-400 text-[11px] font-bold font-mono">3F</text><line x1="30" y1="52" x2="156" y2="52" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="76" x2="156" y2="76" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="100" x2="156" y2="100" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="124" x2="156" y2="124" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="148" x2="156" y2="148" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"></line><line x1="30" y1="28" x2="30" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.80"></line><line x1="55.2" y1="28" x2="55.2" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.64"></line><line x1="80.4" y1="28" x2="80.4" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.48"></line><line x1="105.6" y1="28" x2="105.6" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.32"></line><line x1="130.8" y1="28" x2="130.8" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.16"></line><line x1="156" y1="28" x2="156" y2="148" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.00"></line><text x="30" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text><circle cx="55.2" cy="40" r="8.5" class="fill-rose-500"></circle><text x="55.2" y="43.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">R</text><circle cx="80.4" cy="88" r="8.5" class="fill-sky-500"></circle><text x="80.4" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">G</text><circle cx="105.6" cy="14" r="5" fill="none" class="stroke-sky-500" stroke-width="2"></circle><circle cx="130.8" cy="88" r="8.5" class="fill-sky-500"></circle><text x="130.8" y="91.5" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">E</text><text x="156" y="18" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text></svg>
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">構成音</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono">C, G, E</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">低音からの度数</span>
+              <span class="font-semibold text-sky-600 dark:text-sky-400 font-mono">R - 5 - 5 - 3</span>
+            </div>
+          </div>
+        </button></section>
+
+    <!-- 0件時メッセージ -->
+    <div id="emptyState" class="hidden rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center space-y-2">
+      <p class="text-base font-semibold text-slate-700 dark:text-slate-200">条件に一致する押弦パターンが見つかりませんでした</p>
+      <p class="text-sm text-slate-500 dark:text-slate-400">「最大ストレッチ幅を広げる」「最小の鳴らす弦数を下げる」「最低音限定のチェックを外す」などをお試しください。</p>
+    </div>
+
+    <!-- さらに読み込むボタン -->
+    <div id="loadMoreWrapper" class="flex justify-center pt-2 pb-8">
+      <button id="loadMoreBtn" type="button" class="px-6 py-2.5 rounded-xl font-semibold text-sm bg-sky-600 hover:bg-sky-500 text-white shadow-sm transition-colors">
+        さらに読み込む（残り <span id="remainingCount">40</span> 件）
+      </button>
+    </div>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center text-xs text-slate-500 dark:text-slate-400">
+      Guitar Chord Voicing Explorer — 0〜22フレット全探索アルゴリズム &amp; Web Audio API シンセサイザー搭載
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * 音楽理論データ定義
+     */
+    const NOTE_NAMES = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+    const NOTE_LABELS = ['C', 'C#/Db', 'D', 'Eb/D#', 'E', 'F', 'F#/Gb', 'G', 'Ab/G#', 'A', 'Bb/A#', 'B'];
+
+    // 半音距離から度数ラベルへの変換マップ
+    const INTERVAL_LABELS = {
+      0: 'R', 1: 'b9', 2: '9', 3: 'm3', 4: '3', 5: '11',
+      6: 'b5', 7: '5', 8: '#5', 9: '6', 10: 'b7', 11: 'M7'
+    };
+
+    // チューニング定義（6弦→1弦のMIDIノート番号）
+    // E2=40, A2=45, D3=50, G3=55, B3=59, E4=64
+    const TUNINGS = {
+      standard: { label: 'Standard', midi: [40, 45, 50, 55, 59, 64] },
+      dropD:    { label: 'Drop D',   midi: [38, 45, 50, 55, 59, 64] },
+      dadgad:   { label: 'DADGAD',   midi: [38, 45, 50, 55, 57, 62] },
+      halfDown: { label: '半音下げ',  midi: [39, 44, 49, 54, 58, 63] }
+    };
+
+    // コードタイプ定義（intervals: 半音数配列, required: 必須音程(省略可の音を除いたもの)）
+    const CHORD_TYPES = [
+      { id: 'maj',  label: 'Maj',  suffix: '',     intervals: [0, 4, 7],             required: [0, 4, 7] },
+      { id: 'm',    label: 'm',    suffix: 'm',    intervals: [0, 3, 7],             required: [0, 3, 7] },
+      { id: '7',    label: '7',    suffix: '7',    intervals: [0, 4, 7, 10],         required: [0, 4, 10] },
+      { id: 'maj7', label: 'maj7', suffix: 'maj7', intervals: [0, 4, 7, 11],         required: [0, 4, 11] },
+      { id: 'm7',   label: 'm7',   suffix: 'm7',   intervals: [0, 3, 7, 10],         required: [0, 3, 10] },
+      { id: 'sus4', label: 'sus4', suffix: 'sus4', intervals: [0, 5, 7],             required: [0, 5, 7] },
+      { id: 'sus2', label: 'sus2', suffix: 'sus2', intervals: [0, 2, 7],             required: [0, 2, 7] },
+      { id: 'dim',  label: 'dim',  suffix: 'dim',  intervals: [0, 3, 6],             required: [0, 3, 6] },
+      { id: 'aug',  label: 'aug',  suffix: 'aug',  intervals: [0, 4, 8],             required: [0, 4, 8] },
+      { id: '6',    label: '6',    suffix: '6',    intervals: [0, 4, 7, 9],          required: [0, 4, 9] },
+      { id: 'm6',   label: 'm6',   suffix: 'm6',   intervals: [0, 3, 7, 9],          required: [0, 3, 9] },
+      { id: 'add9', label: 'add9', suffix: 'add9', intervals: [0, 2, 4, 7],          required: [0, 2, 4] },
+      { id: '9',    label: '9',    suffix: '9',    intervals: [0, 2, 4, 7, 10],      required: [0, 2, 4, 10] },
+      { id: 'm9',   label: 'm9',   suffix: 'm9',   intervals: [0, 2, 3, 7, 10],      required: [0, 2, 3, 10] },
+      { id: 'maj9', label: 'maj9', suffix: 'maj9', intervals: [0, 2, 4, 7, 11],      required: [0, 2, 4, 11] },
+      { id: 'm7b5', label: 'm7b5', suffix: 'm7b5', intervals: [0, 3, 6, 10],         required: [0, 3, 6, 10] },
+      { id: '7b9',  label: '7b9',  suffix: '7b9',  intervals: [0, 1, 4, 7, 10],      required: [0, 1, 4, 10] }
+    ];
+
+    // ダイアトニックコード定義（degrees: ルートからの半音数, roman: ローマ数字, func: T/S/D, triad/seventh: chordTypeId）
+    const DIATONIC_DEFS = {
+      major: [
+        { degree: 0,  romanTriad: 'I',    roman7: 'IM7',   func: 'T', triad: 'maj',  seventh: 'maj7' },
+        { degree: 2,  romanTriad: 'ii',   roman7: 'iim7',  func: 'S', triad: 'm',    seventh: 'm7' },
+        { degree: 4,  romanTriad: 'iii',  roman7: 'iiim7', func: 'T', triad: 'm',    seventh: 'm7' },
+        { degree: 5,  romanTriad: 'IV',   roman7: 'IVM7',  func: 'S', triad: 'maj',  seventh: 'maj7' },
+        { degree: 7,  romanTriad: 'V',    roman7: 'V7',    func: 'D', triad: 'maj',  seventh: '7' },
+        { degree: 9,  romanTriad: 'vi',   roman7: 'vim7',  func: 'T', triad: 'm',    seventh: 'm7' },
+        { degree: 11, romanTriad: 'vii°', roman7: 'viiø7', func: 'D', triad: 'dim',  seventh: 'm7b5' }
+      ],
+      minor: [
+        { degree: 0,  romanTriad: 'i',    roman7: 'im7',    func: 'T', triad: 'm',    seventh: 'm7' },
+        { degree: 2,  romanTriad: 'ii°',  roman7: 'iiø7',   func: 'S', triad: 'dim',  seventh: 'm7b5' },
+        { degree: 3,  romanTriad: 'III',  roman7: 'IIIM7',  func: 'T', triad: 'maj',  seventh: 'maj7' },
+        { degree: 5,  romanTriad: 'iv',   roman7: 'ivm7',   func: 'S', triad: 'm',    seventh: 'm7' },
+        { degree: 7,  romanTriad: 'v',    roman7: 'vm7',    func: 'D', triad: 'm',    seventh: 'm7' },
+        { degree: 8,  romanTriad: 'VI',   roman7: 'VIM7',   func: 'S', triad: 'maj',  seventh: 'maj7' },
+        { degree: 10, romanTriad: 'VII',  roman7: 'VII7',   func: 'D', triad: 'maj',  seventh: '7' }
+      ]
+    };
+
+    // カポ計算時の弾きやすさスコア（オープンコードの多さ基準）
+    const EASY_KEY_SCORES = {
+      major: {
+        0: 100, // C
+        7: 98,  // G
+        2: 92,  // D
+        9: 88,  // A
+        4: 85,  // E
+        5: 68,  // F
+        10: 50, // Bb
+        3: 40,  // Eb
+        8: 35,  // Ab
+        1: 30,  // C#
+        6: 25,  // F#
+        11: 20  // B
+      },
+      minor: {
+        9: 100, // Am
+        4: 98,  // Em
+        2: 92,  // Dm
+        11: 72, // Bm
+        6: 65,  // F#m
+        0: 58,  // Cm
+        7: 55,  // Gm
+        1: 45,  // C#m
+        5: 40,  // Fm
+        8: 35,  // Abm
+        3: 30,  // Ebm
+        10: 25  // Bbm
+      }
+    };
+
+    /**
+     * アプリケーション状態
+     */
+    const state = {
+      root: 0,           // C
+      chordTypeId: 'maj',
+      bass: -1,          // -1 = 指定なし
+      tuningKey: 'standard',
+      fretMin: 0,
+      fretMax: 22,
+      maxStretch: 4,
+      minStrings: 4,
+      rootString: -1,    // -1 = 指定なし, 0 = 6弦 ... 5 = 1弦
+      allowMute: true,
+      bassRootOnly: true,
+      sortBy: 'lowFret',
+      strumMode: 'arpeggio', // 'arpeggio' | 'strum'
+      allResults: [],
+      displayLimit: 24,
+      audioCtx: null,
+      // キー / ダイアトニック / カポ状態
+      keyRoot: 0,
+      keyScale: 'major',
+      diatonicMode: 'triad', // 'triad' | 'seventh'
+      selectedCapo: null
+    };
+
+    const PAGE_SIZE = 24;
+
+    /**
+     * DOM要素参照
+     */
+    const els = {
+      rootButtons: document.getElementById('rootButtons'),
+      chordTypeButtons: document.getElementById('chordTypeButtons'),
+      bassSelect: document.getElementById('bassSelect'),
+      tuningSelect: document.getElementById('tuningSelect'),
+      fretRangeSelect: document.getElementById('fretRangeSelect'),
+      maxStretchSelect: document.getElementById('maxStretchSelect'),
+      minStringsSelect: document.getElementById('minStringsSelect'),
+      rootStringSelect: document.getElementById('rootStringSelect'),
+      sortSelect: document.getElementById('sortSelect'),
+      allowMuteCheck: document.getElementById('allowMuteCheck'),
+      bassRootOnlyCheck: document.getElementById('bassRootOnlyCheck'),
+      selectedChordDisplay: document.getElementById('selectedChordDisplay'),
+      chordNotesDisplay: document.getElementById('chordNotesDisplay'),
+      resultCount: document.getElementById('resultCount'),
+      calcTime: document.getElementById('calcTime'),
+      resultsGrid: document.getElementById('resultsGrid'),
+      emptyState: document.getElementById('emptyState'),
+      loadMoreWrapper: document.getElementById('loadMoreWrapper'),
+      loadMoreBtn: document.getElementById('loadMoreBtn'),
+      remainingCount: document.getElementById('remainingCount'),
+      themeToggle: document.getElementById('themeToggle'),
+      strumModeBtn: document.getElementById('strumModeBtn'),
+      strumModeLabel: document.getElementById('strumModeLabel'),
+      // キー / ダイアトニック / カポ用DOM
+      keyRootSelect: document.getElementById('keyRootSelect'),
+      keyScaleSelect: document.getElementById('keyScaleSelect'),
+      diatonicTriadBtn: document.getElementById('diatonicTriadBtn'),
+      diatonicSeventhBtn: document.getElementById('diatonicSeventhBtn'),
+      diatonicKeyLabel: document.getElementById('diatonicKeyLabel'),
+      diatonicChordsGrid: document.getElementById('diatonicChordsGrid'),
+      capoRecommendationsGrid: document.getElementById('capoRecommendationsGrid'),
+      selectedCapoInfo: document.getElementById('selectedCapoInfo')
+    };
+
+    /**
+     * 初期化
+     */
+    function init() {
+      buildKeyRootSelect();
+      buildRootButtons();
+      buildChordTypeButtons();
+      buildBassSelect();
+      bindEvents();
+      renderDiatonicPanel();
+      updateAndRender();
+    }
+
+    function buildRootButtons() {
+      els.rootButtons.innerHTML = '';
+      NOTE_NAMES.forEach((name, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.root = idx;
+        btn.textContent = name;
+        btn.title = NOTE_LABELS[idx];
+        btn.className = 'py-2 px-1 rounded-xl text-xs sm:text-sm font-semibold border transition-all text-center';
+        btn.addEventListener('click', () => {
+          state.root = idx;
+          updateActiveButtons();
+          renderDiatonicPanel();
+          updateAndRender();
+        });
+        els.rootButtons.appendChild(btn);
+      });
+    }
+
+    function buildKeyRootSelect() {
+      els.keyRootSelect.innerHTML = '';
+      NOTE_LABELS.forEach((label, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = label;
+        els.keyRootSelect.appendChild(opt);
+      });
+      els.keyRootSelect.value = state.keyRoot;
+    }
+
+    function getChordSuffix(typeId) {
+      const ct = CHORD_TYPES.find(c => c.id === typeId);
+      return ct ? ct.suffix : '';
+    }
+
+    function renderDiatonicPanel() {
+      const defs = DIATONIC_DEFS[state.keyScale];
+      const scaleLabel = state.keyScale === 'major' ? 'Major' : 'Minor';
+      els.diatonicKeyLabel.textContent = `${NOTE_NAMES[state.keyRoot]} ${scaleLabel}`;
+
+      // トライアド/7thボタン見た目
+      const activeToggle = ['bg-white', 'dark:bg-slate-800', 'text-emerald-600', 'dark:text-emerald-400', 'shadow-sm'];
+      const inactiveToggle = ['text-slate-600', 'dark:text-slate-400', 'hover:text-slate-900', 'dark:hover:text-slate-200'];
+      if (state.diatonicMode === 'triad') {
+        els.diatonicTriadBtn.classList.add(...activeToggle);
+        els.diatonicTriadBtn.classList.remove(...inactiveToggle);
+        els.diatonicSeventhBtn.classList.remove(...activeToggle);
+        els.diatonicSeventhBtn.classList.add(...inactiveToggle);
+      } else {
+        els.diatonicSeventhBtn.classList.add(...activeToggle);
+        els.diatonicSeventhBtn.classList.remove(...inactiveToggle);
+        els.diatonicTriadBtn.classList.remove(...activeToggle);
+        els.diatonicTriadBtn.classList.add(...inactiveToggle);
+      }
+
+      // ダイアトニックコードカード描画
+      els.diatonicChordsGrid.innerHTML = '';
+      const funcBadgeStyles = {
+        T: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
+        S: 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30',
+        D: 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30'
+      };
+
+      defs.forEach(item => {
+        const chordRoot = (state.keyRoot + item.degree) % 12;
+        const typeId = state.diatonicMode === 'triad' ? item.triad : item.seventh;
+        const roman = state.diatonicMode === 'triad' ? item.romanTriad : item.roman7;
+        const chordName = NOTE_NAMES[chordRoot] + getChordSuffix(typeId);
+        const isSelected = state.root === chordRoot && state.chordTypeId === typeId && state.bass === -1;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `flex flex-col items-start justify-between p-2.5 rounded-xl border text-left transition-all ${
+          isSelected
+            ? 'border-sky-500 bg-sky-50 dark:bg-sky-950/40 ring-2 ring-sky-500/30'
+            : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 hover:border-emerald-400 dark:hover:border-emerald-500'
+        }`;
+        btn.innerHTML = `
+          <div class="w-full flex items-center justify-between gap-1 mb-1">
+            <span class="text-[11px] font-bold font-mono text-slate-500 dark:text-slate-400">${roman}</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.2 rounded border ${funcBadgeStyles[item.func]}">${item.func}</span>
+          </div>
+          <div class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 leading-tight">${chordName}</div>
+        `;
+        btn.addEventListener('click', () => {
+          state.root = chordRoot;
+          state.chordTypeId = typeId;
+          state.bass = -1;
+          els.bassSelect.value = '-1';
+          updateActiveButtons();
+          renderDiatonicPanel();
+          updateAndRender();
+        });
+        els.diatonicChordsGrid.appendChild(btn);
+      });
+
+      // おすすめカポ位置の計算（0〜9F）
+      const capoOptions = [];
+      for (let capo = 0; capo <= 9; capo++) {
+        const formRoot = (state.keyRoot - capo + 12) % 12;
+        const baseScore = EASY_KEY_SCORES[state.keyScale][formRoot] || 0;
+        // カポ位置が高すぎる場合のわずかなペナルティ
+        const finalScore = baseScore - capo * 1.5;
+        const formKeyName = NOTE_NAMES[formRoot] + (state.keyScale === 'minor' ? 'm' : '');
+        const convertedChords = defs.map(item => {
+          const cRoot = (formRoot + item.degree) % 12;
+          const tId = state.diatonicMode === 'triad' ? item.triad : item.seventh;
+          return NOTE_NAMES[cRoot] + getChordSuffix(tId);
+        });
+
+        let rating = '標準';
+        if (baseScore >= 95) rating = '最優先';
+        else if (baseScore >= 85) rating = 'おすすめ';
+        else if (baseScore >= 65) rating = '弾きやすい';
+
+        capoOptions.push({
+          capo,
+          formRoot,
+          formKeyName,
+          baseScore,
+          finalScore,
+          rating,
+          convertedChords
+        });
+      }
+
+      capoOptions.sort((a, b) => b.finalScore - a.finalScore);
+      const topCapos = capoOptions.slice(0, 3);
+
+      els.capoRecommendationsGrid.innerHTML = '';
+      topCapos.forEach((opt, index) => {
+        const isCapoActive = state.selectedCapo === opt.capo;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `text-left p-3 rounded-xl border transition-all space-y-1.5 ${
+          isCapoActive
+            ? 'border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/30 ring-2 ring-emerald-500/25'
+            : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 hover:border-emerald-400'
+        }`;
+
+        const badgeCls = opt.rating === '最優先'
+          ? 'bg-emerald-500 text-white'
+          : opt.rating === 'おすすめ'
+            ? 'bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/30'
+            : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+
+        const capoLabel = opt.capo === 0 ? 'カポなし (0F)' : `カポ ${opt.capo}F`;
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold font-mono text-slate-400">#${index + 1}</span>
+              <span class="text-sm font-bold text-slate-800 dark:text-slate-100">${capoLabel}</span>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${badgeCls}">${opt.rating}</span>
+          </div>
+          <div class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+            フォームキー: ${opt.formKeyName}
+          </div>
+          <div class="text-[11px] font-mono text-slate-600 dark:text-slate-400 leading-relaxed break-words">
+            ${opt.convertedChords.join(', ')}
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          state.selectedCapo = isCapoActive ? null : opt.capo;
+          if (state.selectedCapo !== null) {
+            els.selectedCapoInfo.textContent = `選択中: ${capoLabel}（${opt.formKeyName}フォームで演奏）`;
+          } else {
+            els.selectedCapoInfo.textContent = '';
+          }
+          renderDiatonicPanel();
+        });
+        els.capoRecommendationsGrid.appendChild(card);
+      });
+    }
+
+    function buildChordTypeButtons() {
+      els.chordTypeButtons.innerHTML = '';
+      CHORD_TYPES.forEach(ct => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.typeId = ct.id;
+        btn.textContent = ct.label;
+        btn.className = 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition-all';
+        btn.addEventListener('click', () => {
+          state.chordTypeId = ct.id;
+          updateActiveButtons();
+          updateAndRender();
+        });
+        els.chordTypeButtons.appendChild(btn);
+      });
+    }
+
+    function buildBassSelect() {
+      NOTE_LABELS.forEach((label, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `/ ${label}`;
+        els.bassSelect.appendChild(opt);
+      });
+    }
+
+    function updateActiveButtons() {
+      const activeCls = ['bg-sky-600', 'text-white', 'border-sky-600', 'shadow-sm'];
+      const inactiveCls = ['bg-slate-50', 'dark:bg-slate-950', 'text-slate-700', 'dark:text-slate-200', 'border-slate-200', 'dark:border-slate-800', 'hover:border-sky-400'];
+
+      els.rootButtons.querySelectorAll('button').forEach(btn => {
+        const isActive = Number(btn.dataset.root) === state.root;
+        btn.classList.remove(...activeCls, ...inactiveCls);
+        btn.classList.add(...(isActive ? activeCls : inactiveCls));
+      });
+
+      els.chordTypeButtons.querySelectorAll('button').forEach(btn => {
+        const isActive = btn.dataset.typeId === state.chordTypeId;
+        btn.classList.remove(...activeCls, ...inactiveCls);
+        btn.classList.add(...(isActive ? activeCls : inactiveCls));
+      });
+    }
+
+    function bindEvents() {
+      // キー / ダイアトニック / カポ用イベント
+      els.keyRootSelect.addEventListener('change', (e) => {
+        state.keyRoot = Number(e.target.value);
+        state.selectedCapo = null;
+        els.selectedCapoInfo.textContent = '';
+        renderDiatonicPanel();
+      });
+
+      els.keyScaleSelect.addEventListener('change', (e) => {
+        state.keyScale = e.target.value;
+        state.selectedCapo = null;
+        els.selectedCapoInfo.textContent = '';
+        renderDiatonicPanel();
+      });
+
+      els.diatonicTriadBtn.addEventListener('click', () => {
+        state.diatonicMode = 'triad';
+        renderDiatonicPanel();
+      });
+
+      els.diatonicSeventhBtn.addEventListener('click', () => {
+        state.diatonicMode = 'seventh';
+        renderDiatonicPanel();
+      });
+
+      els.bassSelect.addEventListener('change', (e) => {
+        state.bass = Number(e.target.value);
+        updateAndRender();
+      });
+
+      els.tuningSelect.addEventListener('change', (e) => {
+        state.tuningKey = e.target.value;
+        updateAndRender();
+      });
+
+      els.fretRangeSelect.addEventListener('change', (e) => {
+        const [minF, maxF] = e.target.value.split('-').map(Number);
+        state.fretMin = minF;
+        state.fretMax = maxF;
+        updateAndRender();
+      });
+
+      els.maxStretchSelect.addEventListener('change', (e) => {
+        state.maxStretch = Number(e.target.value);
+        updateAndRender();
+      });
+
+      els.minStringsSelect.addEventListener('change', (e) => {
+        state.minStrings = Number(e.target.value);
+        updateAndRender();
+      });
+
+      els.rootStringSelect.addEventListener('change', (e) => {
+        state.rootString = Number(e.target.value);
+        updateAndRender();
+      });
+
+      els.sortSelect.addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        sortResults();
+        state.displayLimit = PAGE_SIZE;
+        renderResults();
+      });
+
+      els.allowMuteCheck.addEventListener('change', (e) => {
+        state.allowMute = e.target.checked;
+        updateAndRender();
+      });
+
+      els.bassRootOnlyCheck.addEventListener('change', (e) => {
+        state.bassRootOnly = e.target.checked;
+        updateAndRender();
+      });
+
+      els.loadMoreBtn.addEventListener('click', () => {
+        state.displayLimit += PAGE_SIZE;
+        renderResults();
+      });
+
+      // ダークモード切替
+      els.themeToggle.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+
+      // 試聴モード切替
+      els.strumModeBtn.addEventListener('click', () => {
+        state.strumMode = state.strumMode === 'arpeggio' ? 'strum' : 'arpeggio';
+        els.strumModeLabel.textContent = state.strumMode === 'arpeggio' ? 'アルペジオ' : 'ストローク';
+      });
+    }
+
+    /**
+     * 押弦パターン生成アルゴリズム（0〜22フレット全探索）
+     */
+    function generateVoicings() {
+      const chordType = CHORD_TYPES.find(c => c.id === state.chordTypeId);
+      const tuningMidi = TUNINGS[state.tuningKey].midi;
+      const targetBass = state.bass !== -1 ? state.bass : state.root;
+
+      // 構成音のピッチクラス集合
+      const allowedPCs = new Set(chordType.intervals.map(i => (state.root + i) % 12));
+      const requiredPCs = chordType.required.map(i => (state.root + i) % 12);
+      if (state.bass !== -1 && !allowedPCs.has(state.bass)) {
+        allowedPCs.add(state.bass);
+      }
+
+      // 各弦で押さえられる候補フレットを事前計算
+      const candidates = tuningMidi.map((openMidi, strIdx) => {
+        // ルート弦が指定されている場合、それより太い弦はミュート(-1)のみ
+        if (state.rootString !== -1 && strIdx < state.rootString) {
+          return [-1];
+        }
+
+        const isTargetRootString = state.rootString === strIdx;
+        const list = [];
+        if (state.allowMute && !isTargetRootString) list.push(-1); // ミュート
+
+        // 開放弦（範囲が0を含む、またはストレッチ内に開放弦を許容する場合）
+        const openPC = openMidi % 12;
+        if (state.fretMin === 0 && (isTargetRootString ? openPC === targetBass : allowedPCs.has(openPC))) {
+          list.push(0);
+        }
+
+        const startF = Math.max(1, state.fretMin);
+        const endF = Math.min(22, state.fretMax);
+        for (let f = startF; f <= endF; f++) {
+          const pc = (openMidi + f) % 12;
+          if (isTargetRootString ? pc === targetBass : allowedPCs.has(pc)) {
+            list.push(f);
+          }
+        }
+        return list;
+      });
+
+      const results = [];
+      const current = new Array(6);
+
+      // 探索中の枝刈り付きDFS
+      function dfs(strIdx, minPressed, maxPressed, mutedCount) {
+        if (strIdx === 6) {
+          const playedCount = 6 - mutedCount;
+          if (playedCount < state.minStrings) return;
+
+          // 最低音のチェック
+          let lowestIdx = -1;
+          for (let i = 0; i < 6; i++) {
+            if (current[i] !== -1) {
+              lowestIdx = i;
+              break;
+            }
+          }
+          if (lowestIdx === -1) return;
+
+          const lowestPC = (tuningMidi[lowestIdx] + current[lowestIdx]) % 12;
+          if ((state.bassRootOnly || state.bass !== -1) && lowestPC !== targetBass) {
+            return;
+          }
+
+          // 鳴っている構成音が必須音をすべて含んでいるか確認
+          const presentPCs = new Set();
+          for (let i = 0; i < 6; i++) {
+            if (current[i] !== -1) {
+              presentPCs.add((tuningMidi[i] + current[i]) % 12);
+            }
+          }
+          for (let r = 0; r < requiredPCs.length; r++) {
+            if (!presentPCs.has(requiredPCs[r])) return;
+          }
+
+          // メタ情報計算
+          const hasPressed = minPressed !== Infinity;
+          const stretch = hasPressed ? (maxPressed - minPressed) : 0;
+          const minFret = hasPressed ? minPressed : 0;
+          const maxFret = hasPressed ? maxPressed : 0;
+
+          // 鳴っている音程と音名
+          const degrees = [];
+          const notes = [];
+          for (let i = 0; i < 6; i++) {
+            if (current[i] !== -1) {
+              const pc = (tuningMidi[i] + current[i]) % 12;
+              const interval = (pc - state.root + 12) % 12;
+              degrees.push(INTERVAL_LABELS[interval]);
+              notes.push(NOTE_NAMES[pc]);
+            }
+          }
+
+          results.push({
+            frets: current.slice(),
+            minFret,
+            maxFret,
+            stretch,
+            playedCount,
+            lowestPC,
+            degrees,
+            uniqueNotes: Array.from(new Set(notes))
+          });
+          return;
+        }
+
+        // 残りの弦を全部鳴らしてもminStringsに届かない場合は枝刈り
+        if (6 - mutedCount < state.minStrings) return;
+
+        const cands = candidates[strIdx];
+        for (let i = 0; i < cands.length; i++) {
+          const f = cands[i];
+          if (f === -1) {
+            current[strIdx] = -1;
+            dfs(strIdx + 1, minPressed, maxPressed, mutedCount + 1);
+          } else if (f === 0) {
+            current[strIdx] = 0;
+            dfs(strIdx + 1, minPressed, maxPressed, mutedCount);
+          } else {
+            const nextMin = f < minPressed ? f : minPressed;
+            const nextMax = f > maxPressed ? f : maxPressed;
+            // ストレッチ制限（押弦フレット幅がmaxStretch以内）
+            if (nextMax - nextMin <= state.maxStretch - 1) {
+              current[strIdx] = f;
+              dfs(strIdx + 1, nextMin, nextMax, mutedCount);
+            }
+          }
+        }
+      }
+
+      // 安全性のため探索結果が多すぎる場合でもブラウザが固まらないように十分高速に実行
+      dfs(0, Infinity, -Infinity, 0);
+      return results;
+    }
+
+    /**
+     * ソート処理
+     */
+    function sortResults() {
+      const list = state.allResults;
+      if (state.sortBy === 'lowFret') {
+        list.sort((a, b) =>
+          (a.minFret - b.minFret) ||
+          (b.playedCount - a.playedCount) ||
+          (a.stretch - b.stretch)
+        );
+      } else if (state.sortBy === 'stretch') {
+        list.sort((a, b) =>
+          (a.stretch - b.stretch) ||
+          (a.minFret - b.minFret) ||
+          (b.playedCount - a.playedCount)
+        );
+      } else if (state.sortBy === 'stringsDesc') {
+        list.sort((a, b) =>
+          (b.playedCount - a.playedCount) ||
+          (a.minFret - b.minFret) ||
+          (a.stretch - b.stretch)
+        );
+      }
+    }
+
+    /**
+     * 状態更新→計算→描画
+     */
+    function updateAndRender() {
+      updateActiveButtons();
+
+      const chordType = CHORD_TYPES.find(c => c.id === state.chordTypeId);
+      const chordName = NOTE_NAMES[state.root] + chordType.suffix +
+        (state.bass !== -1 ? '/' + NOTE_NAMES[state.bass] : '');
+      els.selectedChordDisplay.textContent = chordName;
+
+      // 構成音バッジ
+      els.chordNotesDisplay.innerHTML = '';
+      chordType.intervals.forEach(iv => {
+        const noteName = NOTE_NAMES[(state.root + iv) % 12];
+        const deg = INTERVAL_LABELS[iv];
+        const isRoot = iv === 0;
+        const span = document.createElement('span');
+        span.className = `px-2 py-0.5 rounded-md text-xs font-semibold ${
+          isRoot
+            ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30'
+            : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
+        }`;
+        span.textContent = `${noteName}(${deg})`;
+        els.chordNotesDisplay.appendChild(span);
+      });
+
+      const t0 = performance.now();
+      state.allResults = generateVoicings();
+      sortResults();
+      const t1 = performance.now();
+
+      state.displayLimit = PAGE_SIZE;
+      els.resultCount.textContent = state.allResults.length.toLocaleString();
+      els.calcTime.textContent = `(${Math.round(t1 - t0)} ms)`;
+
+      renderResults();
+    }
+
+    /**
+     * SVGコードダイアグラム生成（縦型・5フレット表示）
+     */
+    function createChordSVG(voicing) {
+      const tuningMidi = TUNINGS[state.tuningKey].midi;
+      const frets = voicing.frets;
+
+      // 表示開始フレットの決定
+      const startFret = (voicing.maxFret <= 4) ? 1 : voicing.minFret;
+      const fretCount = 5;
+
+      const width = 180;
+      const height = 165;
+      const padLeft = 30;
+      const padTop = 28;
+      const gridW = 126;
+      const gridH = 120;
+      const stringGap = gridW / 5;
+      const fretGap = gridH / fretCount;
+
+      let svg = `<svg viewBox="0 0 ${width} ${height}" class="w-full h-auto max-w-[180px] mx-auto select-none">`;
+
+      // ナット（0F基準なら太線）
+      if (startFret === 1) {
+        svg += `<line x1="${padLeft}" y1="${padTop}" x2="${padLeft + gridW}" y2="${padTop}" class="stroke-slate-800 dark:stroke-slate-100" stroke-width="4" stroke-linecap="round"/>`;
+      } else {
+        svg += `<line x1="${padLeft}" y1="${padTop}" x2="${padLeft + gridW}" y2="${padTop}" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="1.5"/>`;
+        svg += `<text x="${padLeft - 8}" y="${padTop + fretGap * 0.65}" text-anchor="end" class="fill-slate-500 dark:fill-slate-400 text-[11px] font-bold font-mono">${startFret}F</text>`;
+      }
+
+      // フレット線（横）
+      for (let f = 1; f <= fretCount; f++) {
+        const y = padTop + f * fretGap;
+        svg += `<line x1="${padLeft}" y1="${y}" x2="${padLeft + gridW}" y2="${y}" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="1"/>`;
+      }
+
+      // 弦（縦：左=6弦, 右=1弦）
+      for (let s = 0; s < 6; s++) {
+        const x = padLeft + s * stringGap;
+        const strokeW = 1.8 - s * 0.16;
+        svg += `<line x1="${x}" y1="${padTop}" x2="${x}" y2="${padTop + gridH}" class="stroke-slate-400 dark:stroke-slate-600" stroke-width="${strokeW.toFixed(2)}"/>`;
+      }
+
+      // ミュート / 開放 / 押弦マーカー
+      for (let s = 0; s < 6; s++) {
+        const f = frets[s];
+        const x = padLeft + s * stringGap;
+        if (f === -1) {
+          svg += `<text x="${x}" y="${padTop - 10}" text-anchor="middle" class="fill-slate-400 dark:fill-slate-500 text-[13px] font-bold">×</text>`;
+        } else if (f === 0) {
+          const pc = tuningMidi[s] % 12;
+          const isRoot = pc === state.root;
+          svg += `<circle cx="${x}" cy="${padTop - 14}" r="5" fill="none" class="${isRoot ? 'stroke-rose-500' : 'stroke-sky-500'}" stroke-width="2"/>`;
+        } else {
+          const relFret = f - startFret + 1;
+          const y = padTop + (relFret - 0.5) * fretGap;
+          const pc = (tuningMidi[s] + f) % 12;
+          const isRoot = pc === state.root;
+          svg += `<circle cx="${x}" cy="${y}" r="8.5" class="${isRoot ? 'fill-rose-500' : 'fill-sky-500'}"/>`;
+          svg += `<text x="${x}" y="${y + 3.5}" text-anchor="middle" class="fill-white text-[9px] font-bold font-mono">${isRoot ? 'R' : NOTE_NAMES[pc]}</text>`;
+        }
+      }
+
+      svg += `</svg>`;
+      return svg;
+    }
+
+    /**
+     * ボイシング一覧の描画
+     */
+    function renderResults() {
+      const list = state.allResults;
+      els.resultsGrid.innerHTML = '';
+
+      if (list.length === 0) {
+        els.emptyState.classList.remove('hidden');
+        els.loadMoreWrapper.classList.add('hidden');
+        return;
+      }
+
+      els.emptyState.classList.add('hidden');
+      const slice = list.slice(0, state.displayLimit);
+
+      const frag = document.createDocumentFragment();
+      slice.forEach((v, idx) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'chord-card text-left w-full rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-sky-500/70 dark:hover:border-sky-500/70 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-sky-500';
+
+        const fretRangeText = v.maxFret === 0 ? '開放 (0F)' : `${v.minFret}F–${v.maxFret}F`;
+        const stretchText = v.stretch === 0 ? '0F' : `${v.stretch + 1}F幅`;
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+              ${fretRangeText}
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              #${idx + 1} / ストレッチ: ${stretchText}
+            </span>
+          </div>
+          <div class="my-1">
+            ${createChordSVG(v)}
+          </div>
+          <div class="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">構成音</span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono">${v.uniqueNotes.join(', ')}</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500 dark:text-slate-400">低音からの度数</span>
+              <span class="font-semibold text-sky-600 dark:text-sky-400 font-mono">${v.degrees.join(' - ')}</span>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          playVoicing(v);
+          card.classList.remove('playing-card');
+          void card.offsetWidth;
+          card.classList.add('playing-card');
+        });
+
+        frag.appendChild(card);
+      });
+
+      els.resultsGrid.appendChild(frag);
+
+      const remaining = list.length - state.displayLimit;
+      if (remaining > 0) {
+        els.remainingCount.textContent = remaining.toLocaleString();
+        els.loadMoreWrapper.classList.remove('hidden');
+      } else {
+        els.loadMoreWrapper.classList.add('hidden');
+      }
+    }
+
+    /**
+     * Web Audio APIによる簡易ギター風試聴
+     */
+    function playVoicing(voicing) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!state.audioCtx) state.audioCtx = new AudioCtx();
+        const ctx = state.audioCtx;
+        if (ctx.state === 'suspended') ctx.resume();
+
+        const tuningMidi = TUNINGS[state.tuningKey].midi;
+        const now = ctx.currentTime;
+        const step = state.strumMode === 'arpeggio' ? 0.14 : 0.035;
+
+        let playIndex = 0;
+        for (let s = 0; s < 6; s++) {
+          const f = voicing.frets[s];
+          if (f === -1) continue;
+
+          const midi = tuningMidi[s] + f;
+          const freq = 440 * Math.pow(2, (midi - 69) / 12);
+          const startTime = now + playIndex * step;
+          playIndex++;
+
+          // ギター風の減衰音（三角波＋ローパスフィルタ）
+          const osc = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, startTime);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(2200, startTime);
+          filter.frequency.exponentialRampToValueAtTime(450, startTime + 1.2);
+
+          gain.gain.setValueAtTime(0.001, startTime);
+          gain.gain.linearRampToValueAtTime(0.22, startTime + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, startTime + 1.4);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(startTime);
+          osc.stop(startTime + 1.45);
+        }
+      } catch (e) {
+        console.error('Audio playback error:', e);
+      }
+    }
+
+    init();
+  </script>
+
+</body></html>
